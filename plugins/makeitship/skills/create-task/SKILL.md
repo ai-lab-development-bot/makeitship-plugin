@@ -428,7 +428,10 @@ Call `create_task` (`mcp__plugin_makeitship_makeitship__create_task`) with:
 
 - `assignee: "expert"` only when the person asked to hand the task to the Makeitship team
   (their team of experts does it instead of the agent); otherwise leave it out — a task
-  starts with the workspace's AI agent.
+  starts with the person you work for.
+- `assignee_user_id` only when the person said the task is someone else's ("create it for
+  Olena"): find them in `list_workspace_people` by name; when the name fits more than one
+  person, or nobody, ask which one, naming each with their email, before creating the task.
 - `title`, `description_md`, `priority` (`low` | `medium` | `high`), and `status` only when
   the person named a column — then call `list_task_statuses`
   (`mcp__plugin_makeitship_makeitship__list_task_statuses`) and pass that column's `slug`;
