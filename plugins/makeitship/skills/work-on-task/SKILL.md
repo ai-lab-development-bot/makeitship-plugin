@@ -79,11 +79,11 @@ The Makeitship rules say where a change may go; this is how. Production is put l
 
 1. **Start from the latest staging.** Fetch, then cut a branch for this task from the remote staging: `feature/<short-slug>` or `fix/<short-slug>`. One task, one branch; a branch already made for this task is reused.
 2. **Commit only the task's files.** Look at what changed before every commit; a file the task did not touch stays out of it.
-3. **Push and open a pull request into staging**, with the task's number and title in its description. Attach it to the task.
+3. **Push and open a pull request into staging**, with the task's number and title in its description. Attach it to the task. **Name it in the person's words**: what a visitor or the team gets ("Show opening hours in the footer"), not a developer's shorthand ("feat(footer): add hours component"). The person reads these names on the Releases page under their task.
 4. **Before merging, bring the branch up to date**: merge the latest staging into it. Never rebase a pushed branch and never force-push. A conflict inside the task's own changes is yours to resolve; a conflict outside them stops the work, and you tell the person what clashes, in plain words.
 5. **Merge into staging** when the checks pass and the project lets you; otherwise leave the pull request for the person or their reviewer, and the task is in review.
 6. **Report**: what changed, where to see it on staging, and how it goes live from there.
-7. **Undo a change only with a revert** through a new pull request, never by rewriting history.
+7. **Undo a change only with a revert** through a new pull request, never by rewriting history. When the revert undoes everything the task changed, nothing of the task goes live any more: say so to the person and propose what to do with the task — delete it, move it back to where work waits, or keep it — with your recommendation first. Never leave it in Ready to publish without a word.
 
 Never push straight to staging or to the production branch, never merge into the production branch, never start a production deploy. When the person asks you to "put it live", tell them how it goes live in this project and leave it to them.
 
