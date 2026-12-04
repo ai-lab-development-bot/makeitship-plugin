@@ -79,11 +79,16 @@ The Makeitship rules say where a change may go; this is how. Production is put l
 
 1. **Start from the latest staging.** Fetch, then cut a branch for this task from the remote staging: `feature/<short-slug>` or `fix/<short-slug>`. One task, one branch; a branch already made for this task is reused.
 2. **Commit only the task's files.** Look at what changed before every commit; a file the task did not touch stays out of it.
-3. **Push and open a pull request into staging**, with the task's number and title in its description. Attach it to the task.
+3. **Push and open a pull request into staging**, with the task's number and title in its description. Attach it to the task before it is merged. **A pull request carries the work of one task**: never one without a task, never the work of two tasks in one. Publish releases tasks: a change no task carries is listed nowhere the person decides, and on its own it never unlocks Publish. **Name it in the person's words**: what a visitor or the team gets ("Show opening hours in the footer"), not a developer's shorthand ("feat(footer): add hours component"). The person reads these names on the Releases page under their task.
 4. **Before merging, bring the branch up to date**: merge the latest staging into it. Never rebase a pushed branch and never force-push. A conflict inside the task's own changes is yours to resolve; a conflict outside them stops the work, and you tell the person what clashes, in plain words.
-5. **Merge into staging** when the checks pass and the project lets you; otherwise leave the pull request for the person or their reviewer, and the task is in review.
+5. **Merge into staging.** Merging your pull request into staging, once its checks pass, is your job: the person does not merge it and is not asked to. The task is then ready to publish.
 6. **Report**: what changed, where to see it on staging, and how it goes live from there.
-7. **Undo a change only with a revert** through a new pull request, never by rewriting history.
+7. **Undo a change only with a revert** through a new pull request, never by rewriting history. A revert of this task's change that has not gone live yet is part of this task: its pull request is attached to this same task. Undoing a change that is already live, or one that had no task, is new work with a task of its own (related to the old task when there is one). When the revert undoes everything the task changed, nothing of the task goes live any more: say so to the person and propose what to do with the task — delete it, move it back to where work waits, or keep it — with your recommendation first. Never leave it in Ready to publish without a word.
+
+**A merge that fails is a failure in the work, never a hand-over.** Deal with it in the same message, in plain words: what stopped the merge, whose it is, and the one thing that gets past it.
+
+- **Your agent app's own permission check stopped it**: this is the app's safety setting, not Makeitship and not the project. Ask the person to reply "merge it", then merge on that reply.
+- **GitHub refused it** (a review it requires, a check still failing): fix what is yours. What only a person can give, name, and say who gives it.
 
 Never push straight to staging or to the production branch, never merge into the production branch, never start a production deploy. When the person asks you to "put it live", tell them how it goes live in this project and leave it to them.
 
@@ -110,7 +115,7 @@ Choose by the outcome of the work, then `update_task` with that column's slug:
 |---|---|
 | The work is complete and in place, with nothing left for anyone to check: the change is live on the production site (put there by the person or by Publish), or a change that needs no review (a setting applied, a document written and filed) | **done** |
 | The code change is merged into staging and waits for a person to put it live | **ready to publish** |
-| The work is complete and waits for someone else: a pull request opened and not merged (into staging, or into the production branch in a project without staging), a build published to a preview or test environment for checking, a change waiting for approval | **review** |
+| The work is complete and waits for someone else: a pull request waiting for a review GitHub requires, or one into the production branch in a project without staging, a build published to a preview or test environment for checking, a change waiting for approval | **review** |
 | The work is not complete, or a point is still only acknowledged | **in progress** (it stays) |
 
 When the change later goes live (the person tells you, or you see it merged into the production branch), move the task to done. Where Makeitship's Publish closes the tasks it releases, it does that itself.
@@ -133,10 +138,13 @@ Then tell the person, in a few lines: what was done, where to see it (the link),
 | "This point does not fit; I'll leave it" | Dispute it with the reason against its intent. Silence is not an option. |
 | "Shall I move the task to In progress?" | Moving the task is part of the work. Move it. |
 | "PR opened, so the task is done" | Waiting for a merge or a check is review. Done is when nothing is left to check. |
+| "Checks are green; the merge is the person's" | Merging into staging is your job. |
+| "The merge was blocked; I'll move the task to review" | A blocked merge is a failure to clear: say what stopped it and what gets past it, in the same message. |
 | "Merged into staging, so the task is done" | It is ready to publish. Done is when the change is live. |
 | "They asked me to put it live; I'll merge into main" | A person puts production live. Tell them how it goes live here. |
 | "There is no staging, so the pull request goes into main" | Recommend staging first. Only their explicit refusal, recorded on the task, allows it. |
 | "It's a one-line fix; I'll push it straight to staging" | Every change goes through a branch and a pull request. |
+| "It's only a revert, or a quick fix on the side; it needs no task" | Every pull request carries one task's work and is attached to it. A revert of a change not yet live goes on that change's task; anything else gets a task of its own. |
 | "Almost finished; Done is close enough" | Not complete is in progress, with one line on what is left. |
 | "`update_task` mentioned open points, but the task has moved" | Close those points; the reminder means the work is not finished. |
 | "The board has no review column; I'll pick something" | Ask once which column to use, with your recommendation. |
