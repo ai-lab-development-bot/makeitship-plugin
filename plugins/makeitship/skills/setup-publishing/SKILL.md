@@ -52,7 +52,7 @@ On a branch cut from the latest `staging`:
 
 1. Copy the three caller files for the host from `templates/<host>/` at the `v1` tag of https://github.com/ai-lab-development-bot/makeitship-actions — `deploy-production.yml`, `deploy-staging.yml`, `rollback.yml` — into `.github/workflows/`. Not `bootstrap-markers.yml`: Makeitship records what is live itself.
 2. Replace every `__PLACEHOLDER__` with the project's value (`references/hosts.md` says where each one is found); the build options are in the README of that tag. Change nothing the README lists under "What MakeItShip depends on".
-3. Check them locally (§6), then push and open a pull request into `staging`, attached to the task. Merge it when the project lets you (`work-on-task`).
+3. Check them locally (§6), then push and open a pull request into `staging`, attached to the task. Merge it (`work-on-task`).
 
 ## 5. On the host and on GitHub — the person's steps, one at a time
 
