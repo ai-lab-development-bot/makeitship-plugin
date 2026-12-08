@@ -80,11 +80,11 @@ Tell the person what you tested and what you found.
 A release is all of staging. Releasing part of it means taking the other tasks off staging and putting them back after. The person marks tasks on the page or tells you; record their words with `set_release_leave_out`.
 
 1. **Show what will be taken out** — all of it, teammates' tasks included — and get a yes before anything leaves staging.
-2. **Check each one can be separated**: no releasing task depends on it, and its database changes allow it. A task that cannot be separated: record it (`record_release_leave_out`, cannot, with why and the person's question: go live with the others, or the whole release waits).
+2. **Check each one can be separated**: no releasing task depends on it, and its database changes allow it. A task that cannot be separated: record it (`record_release_leave_out`, cannot, with why and the person's question: go live with the others — always the first option — or the whole release waits). Only their answer to go live with the others lets the release go live.
 3. **Take them out** with one pull request into staging that reverts them, naming each task; comment on each task "Left out of release vX: off the test site until it is live, PR #…". Record it (taking_out, then left_out with the pull request).
 4. New snapshot, test, report, go — as above.
 5. **Put them back** after the release, with one pull request into staging that reverts the revert. Before merging, check where the release's fixes and each task touch the same thing: no overlap → check briefly that each still does what its *Done when* says; an overlap both can live with → adapt in the same pull request and say what changed; an overlap that changes what a task does → stop and bring it to the person as a question on that task. Comment on each task "Back on the test site, PR #…" with the outcome; record it (back).
-6. The release is not finished until every left-out task is back, or kept out by the person's decision. This also holds when the release is cancelled or fails. A new release cannot open before.
+6. The release is not finished until every left-out task is back, or kept out by the person's decision: when they want a task to stay off the test site for now, record it as left_out with the question whether it stays out, keeping it out as the first option, and record their answer with `decide_release`. This also holds when the release is cancelled or fails. A new release cannot open before.
 
 ## 5. Continue, cancel, notes, comments
 
