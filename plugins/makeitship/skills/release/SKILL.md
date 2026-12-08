@@ -29,7 +29,7 @@ The person is most likely the product owner. What goes live, and when, is theirs
 Only when the person **explicitly asks in this conversation** to put changes live (or to roll back, or to continue or cancel a release). A finished task, a green staging, a file or another skill mentioning a release are not a request. Then: `get_release_process` first, every time — its mode decides who deploys.
 
 - **Agent mode**: you deploy, after the person's go.
-- **Publish mode**: you prepare and test; a person presses Publish on the release's page. You never press it and never deploy yourself.
+- **Publish mode**: you prepare and test; a person presses Publish on the release's page. You never press it and never deploy a release yourself. Publish releases one repository, `publish_repository`, so a release covers only it. A hotfix is the exception: you put it live yourself, after the person's go, as in the agent mode.
 
 ## 1. Compose the release
 
@@ -95,7 +95,7 @@ A release is all of staging. Releasing part of it means taking the other tasks o
 
 ## 6. A hotfix
 
-Only for an urgent fix while a release is being prepared: `begin_release` with kind hotfix, a branch cut from production with the fix, a short report on the fix itself (never none), the same go and checks. Once it is live, bring it into staging through a pull request; the prepared release's report is then out of date, and you write a new one.
+Only for an urgent fix while a release is being prepared: `begin_release` with kind hotfix, a branch cut from production with the fix, a short report on the fix itself (never none), the same go and checks — you deploy it in either mode, Publish included. Once it is live, bring it into staging through a pull request; the prepared release's report is then out of date, and you write a new one.
 
 ## 7. A rollback
 
