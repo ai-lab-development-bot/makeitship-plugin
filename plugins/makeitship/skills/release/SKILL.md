@@ -55,6 +55,7 @@ Write it with `save_release_report` on the current snapshot. Each check keeps on
 - **An earlier version exists**: reuse it as the plan — the same checks, the problems to check again first, the person's decisions as settled — and look harder where staging changed. Never carry a result over: every check is run again.
 - **A problem in a releasing task** is fixed within that task; a problem where tasks meet gets its own fix task (role `fix` in the release). Fix it the usual way (`work-on-task`: a branch from staging, a pull request into staging), record it (`record_release_progress`: being fixed, fixed in which task), then a new snapshot (`update_release`) and a new report.
 - **Not-checked items**: before the go, show the person what stays unchecked and ask them to accept it, or check it themselves. Their acceptance in words is recorded with their words (`record_release_progress`, accepted); never mark an item as checked that nobody checked.
+- **Open comments**: a teammate's comment on the release holds it back until it is resolved. Before the go, read each open one, tell the person what it says and what you propose, act on what you agree, then resolve it (`resolve_release_comment`). A comment that asks for a change to a releasing task is that task's fix, then a new report.
 
 Tell the person what you tested and what you found.
 
@@ -91,7 +92,7 @@ A release is all of staging. Releasing part of it means taking the other tasks o
 - **"Continue release vX"**: read its `next_steps` and do them in order; where a step is the person's, ask them.
 - **Cancel** only on the person's word, always with a reason: `cancel_release`.
 - **Release notes** (`set_release_notes`): only when the person asks, or offered once. For the product's users, by benefit: a short title and a few lines, no file names, pull request numbers or internal terms. They are one version; the person edits them on the page.
-- **Comments** on the release: act on each open one, then resolve it (`resolve_release_comment`).
+- **Comments** on the release: as in Section 3 — tell the person, act on what you agree, then resolve it (`resolve_release_comment`). The release does not go live while one is open.
 
 ## 6. A hotfix
 
