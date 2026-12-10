@@ -33,17 +33,37 @@ The person is most likely the product owner, not an SEO specialist. They want mo
 
 When the property does not cover the live site any more, say so before any number: the data may be about another site.
 
-## 2. Measure honestly
+## 2. Size the site, then set its next goal
+
+Before any comparison, read the totals for the last 28 days of final data and place the site in one of three sizes. The size decides the window you read and what you can conclude; it is never a verdict on the site.
+
+| Size (last 28 days) | Read it over | What the numbers can tell |
+|---|---|---|
+| **Starting**: under about 100 clicks, or the answer carries the low-volume line | The last 3 months against the 3 before (Google's own default for diagnosing a drop); a site younger than that, its whole life | Whether Google shows the site at all, for which searches, and whether that is growing. Not CTR, not a change of a few clicks |
+| **Growing**: about 100 to 1,000 clicks | 28 days against the 28 before | Trends per page and per query; a change's effect over 4 weeks or more |
+| **Established**: over about 1,000 clicks | 28 days; 7 days against the 7 before to date a drop or check a recent release | Week-level movement, by page, query, device and country |
+
+Asked about a shorter period than the size allows ("this week" on a starting site), answer with that period inside the size's window and say why.
+
+**A small number is the starting line, not the result.** Tell the person where the site is and name its next goal in their terms, with the numbers that will show it was reached:
+
+- **Starting → seen.** The goal: Google shows the site for the searches its customers make, not only for its name. Read first whether every key page is in Google (`list_search_console_sitemaps`, `inspect_url_index_status` on a handful of them), then which searches already bring any impressions at all — even a few are a sign of what Google connects the site with. Separate searches for the site's own name from the rest: the rest is the growth. Propose the tasks that earn the first page-one positions: pages that answer those searches fully, titles in the words people search, internal links to them, a page for each thing the site offers that has none. Measure the goal in impressions, the number of searches and pages with impressions, and positions — CTR on a few dozen clicks says nothing.
+- **Growing → found more often.** The goal: more of the searches it already appears for land on page one, and more people click. This is section 4's recipes, page by page.
+- **Established → keep and widen.** The goal: hold what it has through every change (section 7) and open new topics. Drops are dated and explained (section 4).
+
+The milestone is one concrete number from the tool answers: "from 225 impressions a month to the first 1,000", "the oak table page from position 18 to page one". It goes into the SEO report's first entry, so the re-check measures against it.
+
+## 3. Measure honestly
 
 - **Totals first, then rows.** The totals are the site; the rows are its top rows only, and the tool says what share of clicks they cover and what Google hides for privacy. Never add rows up and call it the total.
 - **Compare like with like**: a window and the previous one of the same length (`compare`), the same search type, the same filters.
-- **Small numbers are noise.** When the answer carries a low-volume line, or a change is smaller than about a fifth of the earlier value, say the numbers are within normal swings and draw no conclusion from them. A site with a few dozen clicks a month is read over 28 days or more, never week by week: asked about "last week", answer with the week inside its 28 days and say a week is too short to tell.
+- **Small numbers are noise.** When the answer carries a low-volume line, or a change is smaller than about a fifth of the earlier value, say the numbers are within normal swings and draw no conclusion from them. The window comes from the site's size (section 2), never shorter.
 - **CTR moves with position.** Compare a page's CTR before and after only when its position stayed about the same; when the position moved, say that the position moved and read the clicks.
 - **Before explaining a change in traffic, read what changed on the site**: the tasks finished around that date (`list_tasks`, done ones) and the reports' entries. Our releases are the change log; Google updates and seasons are possible causes you may name only as possibilities.
 
-## 3. Find what to change
+## 4. Find what to change
 
-Pick the situations that fit the question; each ends in proposed tasks, never in a note alone. A recipe that finds nothing is an answer: say so with its threshold, and propose no task the data does not support. A fall or rise that section 2 reads as noise ends there: say so, and dig no deeper.
+Pick the situations that fit the question; each ends in proposed tasks, never in a note alone. A recipe that finds nothing is an answer: say so with its threshold, and propose no task the data does not support. A fall or rise that section 3 reads as noise ends there: say so, and dig no deeper.
 
 | Situation | How to look | Typical task |
 |---|---|---|
@@ -55,39 +75,39 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 
 **What the tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, links to the site, manual actions, security issues, crawl stats, the AI Overviews report, anything older than about 16 months, and the latest day or two (not final yet). When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`.
 
-## 4. Explain, propose, record
+## 5. Explain, propose, record
 
 1. **Explain in a few lines**, in the person's words: what the numbers say, over which window, what is noise and what is not.
 2. **Propose the changes as tasks**: a short list, the ones you recommend first and why, each in what a visitor gets. On the person's yes, create them through `create-task`.
 3. **Write the SEO report** (`create_seo_report`) whenever the analysis put tasks on the board, without asking. When the person took none, there is nothing to measure later: no report.
    - the title names the page or the question ("Pricing page: low clicks for its position");
-   - the first entry: what you found, the window, and the plan, with the task numbers (`#12`);
+   - the first entry: what you found, the window, the goal with its number (section 2), and the plan, with the task numbers (`#12`);
    - the **baseline**: the totals you measured and the exact query that produced them — the property, the start and end dates, the dimensions, the filters, the search type, the data state. A baseline without its query cannot be measured again;
-   - the **revisit date**: five weeks from today, the time a change usually takes to go live plus four weeks of data. The re-check (section 5) finds the real live date and moves the date when it came too early.
+   - the **revisit date**: five weeks from today, the time a change usually takes to go live plus four weeks of data. The re-check (section 6) finds the real live date and moves the date when it came too early.
    One report per page a task changes, or one for a question about the whole site; when one already exists (`list_seo_reports`), add an entry to it instead.
 4. Give the person the report's address the answer carries.
 
 When the person asks about a page that has no traffic, analyse it all the same: the "pages with search traffic" limit below is for your own initiative only.
 
-## 5. A "Check the SEO effect" task
+## 6. A "Check the SEO effect" task
 
 The platform creates it on a report's revisit date. Take it with `work-on-task`, then:
 
 1. `get_seo_report`. A report that is gone: say so and close the task.
-2. **Find when the change went live**: the report's entries say it, or the tasks they name do (their comments). When nothing says it, ask the person once; when they do not know, start from the day after the entry that recorded the change as finished (section 6), and say the start is approximate.
+2. **Find when the change went live**: the report's entries say it, or the tasks they name do (their comments). When nothing says it, ask the person once; when they do not know, start from the day after the entry that recorded the change as finished (section 7), and say the start is approximate.
    - **Not live yet** (its task is not done, and the person does not say otherwise): measure nothing; add an entry saying so with a revisit date two weeks from today, and close the task. When an earlier entry already says it was not live, tell the person instead, and set no new date.
    - **Live for fewer than 21 days of final data**: measure nothing; add an entry with a revisit date four weeks after the live date, and close the task.
 3. **Measure again like for like**: the baseline's query — the same property, dimensions, filters, search type and data state — over a window **of the same length starting the day after the change went live**, ending no later than the latest day with final data. When fewer days are available, measure them and compare rates (CTR, position, clicks per day), never totals. When the property changed since, say so: the numbers are not comparable.
-4. Judge it with section 2's rules: an effect, no effect, or too small to tell.
+4. Judge it with section 3's rules: an effect, no effect, or too small to tell.
 5. `add_seo_report_entry`: the result against the baseline, your judgement, the new baseline, and what comes next — a new task, or nothing. Set a new revisit date only when there is something left to measure.
 6. Close the task (`work-on-task` section 5) and tell the person the result in two lines.
 
-## 6. In any task that changes a public page
+## 7. In any task that changes a public page
 
 This is `work-on-task`'s step for a task that changes the address, the title, the headings or the main text of a page people can reach from search.
 
 - **Before the change**: when Search Console is connected, read the page's queries over the last 28 days (`query_search_performance`, by query, filtered to the page). Keep the words and topics that bring visitors; a new address keeps the old one working with a permanent redirect. Not connected: carry on, and say at hand-over that the effect cannot be measured.
-- **When the task is finished** (merged, ready to publish), for a page that already has search traffic — about 30 clicks or more over the 28 days; below that a re-check could tell nothing — or any page the person asked about: add an entry to the page's report — or create one — saying what changed and in which task, with the baseline of the 28 days before and a revisit date five weeks from today. When you see the change go live later, add its live date to the report; otherwise the re-check finds it (section 5). A page without search traffic gets no report on your initiative.
+- **When the task is finished** (merged, ready to publish), for a page that already has search traffic — about 30 clicks or more over the 28 days; below that a re-check could tell nothing — or any page the person asked about: add an entry to the page's report — or create one — saying what changed and in which task, with the baseline of the 28 days before and a revisit date five weeks from today. When you see the change go live later, add its live date to the report; otherwise the re-check finds it (section 6). A page without search traffic gets no report on your initiative.
 
 ## Corrections and deletes
 
@@ -99,6 +119,7 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 
 | Thought | Reality |
 |---|---|
+| "The site is tiny; there is not much to say" | Its size sets the window and its next goal. Say where it stands, the goal with its number, and the tasks that get it there. |
 | "I'll write a report if they ask for one" | An analysis that leads to changes always leaves a report with its baseline and a revisit date. |
 | "The baseline is the numbers" | The baseline is the numbers and the exact query that produced them. |
 | "Re-check: the last 28 days" | The window starts after the change went live, and is as long as the baseline's. |
