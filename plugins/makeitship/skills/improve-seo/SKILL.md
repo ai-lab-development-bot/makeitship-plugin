@@ -57,9 +57,11 @@ The milestone is one concrete number from the tool answers: "from 225 impression
 
 - **Totals first, then rows.** The totals are the site; the rows are its top rows only, and the tool says what share of clicks they cover and what Google hides for privacy. Never add rows up and call it the total.
 - **Compare like with like**: a window and the previous one of the same length (`compare`), the same search type, the same filters.
-- **Small numbers are noise.** When the answer carries a low-volume line, or a change is smaller than about a fifth of the earlier value, say the numbers are within normal swings and draw no conclusion from them. The window comes from the site's size (section 2), never shorter.
+- **Small numbers are noise.** When the answer carries a low-volume line, say the numbers are within normal swings and draw no conclusion from them. The window comes from the site's size (section 2), never shorter.
+- **On larger numbers, read the shape, not a fixed share.** A step down or up on one date that holds for the days after it is real even at −10%; a change smaller than about a fifth that comes and goes from week to week is a normal swing.
 - **CTR moves with position.** Compare a page's CTR before and after only when its position stayed about the same; when the position moved, say that the position moved and read the clicks.
-- **Before explaining a change in traffic, read what changed on the site**: the tasks finished around that date (`list_tasks`, done ones) and the reports' entries. Our releases are the change log; Google updates and seasons are possible causes you may name only as possibilities.
+- **Before explaining a change in traffic, read what changed on the site**: the tasks finished around that date (`list_tasks`, done ones) and the reports' entries. Our releases are the change log.
+- **Then read what changed at Google.** Google publishes every ranking update — core, spam, reviews and the rest — with its start and end, publicly: the history is https://status.search.google.com/incidents.json (the entries whose `service_name` is `Ranking`; its page is https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Its times are US Pacific, like Search Console's days. An update whose rollout covers the date of the change is a likely cause: name it with its dates. When nothing on our side and no update matches, a season or a change in demand is a possibility only. When the history cannot be read, say so.
 
 ## 4. Find what to change
 
@@ -68,8 +70,8 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 | Situation | How to look | Typical task |
 |---|---|---|
 | More visitors from search, in general | `find_search_opportunities`: `striking_distance` and `low_ctr`, then the top pages | Strengthen the page that ranks for the query; rewrite a title and description for the query |
-| A page or section not in Google | `inspect_url_index_status` for the key pages (it is a quota: a handful, not the whole site); `list_search_console_sitemaps` | Fix what Google names: the canonical, a noindex, the sitemap, internal links to the page |
-| Traffic fell or rose | `query_search_performance` by date to find the day; `find_search_opportunities` `movers`; then by page and by device; inspect the pages that lost most | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
+| A page or section not in Google | In this order: the page still opens at its live address (not gone, not redirected elsewhere); it is in the sitemap (`list_search_console_sitemaps`); what Google says about it (`inspect_url_index_status`: indexed or not and why, a noindex, robots.txt, a canonical pointing at another page — a quota: a handful of pages, not the whole site); other pages link to it | Fix what the first failing check names: bring the page back or redirect its address, add it to the sitemap, remove the noindex, fix the canonical, link to it |
+| Traffic fell or rose | `query_search_performance` by date to find the day; our tasks and Google's updates around it (section 3); `find_search_opportunities` `movers`; then by page and by device; check that the pages that lost most still open, and inspect them | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
 | Two pages compete for one query | `find_search_opportunities` `cannibalization` | Merge the pages, or give each its own intent and link them |
 | A move to new addresses or a redesign | Before: a report with the baseline of the pages that move. After: the same pages, inspected and measured | Redirects for every old address, the sitemap, internal links |
 
@@ -125,7 +127,8 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "Re-check: the last 28 days" | The window starts after the change went live, and is as long as the baseline's. |
 | "CTR went from 2.2% to 2.6%, it worked" | At a few dozen clicks that is noise until the numbers say otherwise. Say so. |
 | "The rows add up to 900 clicks, so the site got 900" | Rows are the top rows. The total comes from the totals line. |
-| "Traffic fell because of a Google update" | Read our tasks and releases around that date first; an update is a possibility, not a finding. |
+| "Traffic fell because of a Google update" | Read our tasks and releases around that date first, then Google's update history: an update whose rollout covers the date is a likely cause, named with its dates. Without that check it is a guess. |
+| "It is under a fifth, so it is noise" | On a site with real numbers, a step on one date that holds is a change. Date it and look for its cause. |
 | "The task is about copy, not SEO" | Changing a public page's text is a search change. Look at its queries first. |
 | "They asked to delete it, so I delete it" | Say what the delete loses (a planned re-check, an open task) first, when it loses something. |
 | "No data on links or Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
