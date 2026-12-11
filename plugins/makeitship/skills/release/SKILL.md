@@ -40,7 +40,13 @@ Only when the person **explicitly asks in this conversation** to put changes liv
    - every task in Ready to publish — those a rollback took off included — has its changes on staging, or you say why it does not;
    - every change on staging belongs to a task of the release. A change with no task is not shipped silently: tell the person what it is and propose attaching it to a task, or taking it off staging, before you go on; on their yes you create the task (`create-task`) or revert the change on staging yourself;
    - a task whose changes are only partly on staging is said in one line.
-5. **Tell the person in one short message** what would go live, task by task in their words, the version, and anything that does not add up. Go on only on their yes. They may ask to leave tasks out: Section 4.
+5. **Establish how production deploys, from evidence**, in each repository — never from a README alone, which may be out of date:
+   - the repository's workflows: which of them deploy production, and what starts each (a push to the production branch, a tag, a manual run), in which order the parts go (backend before frontend);
+   - the host's own GitHub app: deployments of the production branch created by the host's bot, the host's statuses or checks on its commits, the host's bot commenting preview links on pull requests. Files such as a host's config prove nothing on their own;
+   - where a release can be tested: a staging environment, previews the host builds for branches or pull requests, or neither.
+   
+   When the evidence disagrees or shows nothing (no recent deploy left a trace), ask the person how their site goes live; never guess and deploy.
+6. **Tell the person in one short message** what would go live, task by task in their words, the version, anything that does not add up, and in one sentence how it will go live (for example: "merging into main starts Vercel's deploy"). Go on only on their yes. They may ask to leave tasks out: Section 4.
 
 Then `begin_release`: the snapshot (each repository's remote staging commit), the tasks with one sentence each on what changes for the product's users, the changes, and one idempotency key for this request (the same on a retry). In each repository, open the pull request from staging into production now, and record it with `update_release`.
 
@@ -48,7 +54,14 @@ Then `begin_release`: the snapshot (each repository's remote staging commit), th
 
 ## 2. Test and write the readiness report
 
-Test what goes live **together**, on staging (or the snapshot built locally, and say so): each task against its *Done when*, the places where tasks meet, a short pass over the main flows nobody touched, the database changes. Use what the project has: its CI and tests, a browser, the services' answers.
+Test what goes live **together**, on the snapshot: each task against its *Done when*, the places where tasks meet, a short pass over the main flows nobody touched, the database changes. Use what the project has: its CI and tests, a browser, the services' answers. Where to test, the first that exists:
+
+1. the staging environment;
+2. without one, the host's preview of the release's pull request (staging into production), or of the staging branch at the snapshot;
+3. without a preview, the snapshot built and run locally;
+4. when it cannot run locally either (secrets, a database or a service only the hosts have), what could not be checked stays not checked, each item with why — and the person accepts it before the go (below).
+
+The report says where it was tested.
 
 Write it with `save_release_report` on the current snapshot. Each check keeps one stable key, the same in every version. A problem sits under the check that found it, says what happened and who acts next. When the decision is the person's, it carries a question with two to four short options, one recommended. What you could not check says why and who can.
 
