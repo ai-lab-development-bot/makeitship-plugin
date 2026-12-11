@@ -44,7 +44,7 @@ The statuses are the workspace's own (`list_task_statuses`, once per conversatio
 
 - **in progress**: the work has started (names such as "In progress", "Doing", "In work");
 - **review**: the work is complete and waits for someone else's check or action (names such as "Review", "In review", "QA", "Testing");
-- **ready to publish**: the change is merged into staging and waits for a person to put it live (the slug `ready_to_publish`, or names such as "Ready to publish", "Ready to release"). A board without one uses **review** for it, without asking;
+- **ready to publish**: the change is merged into staging and waits to go live with a release (the slug `ready_to_publish`, or names such as "Ready to publish", "Ready to release"). A board without one uses **review** for it, without asking;
 - **done**: the work is complete and in place — for a code change, live on the production site — and nothing is left to check; a final status (`is_final`) named such as "Done", "Completed", "Shipped". A final status that means the work was dropped ("Cancelled", "Won't do") is never yours to use for a finished task.
 
 Map them from the names and the board's order. When a role has no column, or two columns could fit it and nothing tells them apart, ask once, in their words, with your recommended mapping: "Your board has no review column. When I open a pull request for #12, shall I leave it in In progress until it is merged (recommended), or move it to Done?" Remember the answer for the rest of the conversation.
@@ -77,7 +77,7 @@ Work through the plan in its order.
 
 ### Branches and pull requests
 
-The Makeitship rules say where a change may go; this is how. Production is put live by a person — with Publish in Makeitship when it is on, otherwise through the project's own release process — never by you. When the person wants Publish and it is not on yet, setting it up is the `setup-publishing` skill's.
+The Makeitship rules say where a change may go; this is how. A merged change waits in Ready to publish. Putting it live is a release: only when the person explicitly asks for it, by the `release` skill — MakeItShip's release process, whatever the project's own docs describe. Where Publish is on, a person publishes the release you prepared. When the person wants Publish and it is not on yet, setting it up is the `setup-publishing` skill's.
 
 1. **Start from the latest staging.** Fetch, then cut a branch for this task from the remote staging: `feature/<short-slug>` or `fix/<short-slug>`. One task, one branch; a branch already made for this task is reused.
 2. **Commit only the task's files.** Look at what changed before every commit; a file the task did not touch stays out of it.
@@ -92,12 +92,12 @@ The Makeitship rules say where a change may go; this is how. Production is put l
 - **Your agent app's own permission check stopped it**: this is the app's safety setting, not Makeitship and not the project. Ask the person to reply "merge it", then merge on that reply.
 - **GitHub refused it** (a review it requires, a check still failing): fix what is yours. What only a person can give, name, and say who gives it.
 
-Never push straight to staging or to the production branch, never merge into the production branch, never start a production deploy. When the person asks you to "put it live", tell them how it goes live in this project and leave it to them.
+Never push straight to staging or to the production branch. A merge into the production branch and a production deploy happen only inside a release (`release`), never from a task. When the person asks you to "put it live", that is a release: follow `release`.
 
 **A project without a staging branch.** Recommend creating one, named `staging`, before the first change, and explain in plain product words what working without it costs: there is no place to see the finished changes together before visitors do; every change they accept goes live at once; a mistake is seen first by the visitors. Name GitHub or pull requests only as far as the person needs. Then:
 
 - **They agree**: create `staging` from the production branch — creating the branch is the one push to it you make; every change after that reaches it through a pull request — and carry on as above. Until the project has its own staging site, the host's preview of the `staging` branch is where the person sees it; say so.
-- **They explicitly decline**: record the refusal as a comment on this task, in their words. Only then open the pull request into the production branch. A missing staging branch alone never allows it. Give the person two links, both attached to the task: the preview of the change (the host — Vercel, Netlify, Cloudflare — reports it on the pull request) and the pull request itself, saying in one sentence that its Merge button puts the change on the live site. **Never merge it yourself**: the person does, knowing what it does. The task is in review until then.
+- **They explicitly decline**: record the refusal as a comment on this task, in their words. Only then open the pull request into the production branch. A missing staging branch alone never allows it. Attach it and the preview of the change (the host — Vercel, Netlify, Cloudflare — reports it on the pull request) to the task. It goes live only through a release, when the person asks for one (`release`), where this repository is checked on its own. The task is in review until then.
 
 The refusal holds for this task only: on the next task without staging, recommend it again.
 
@@ -115,12 +115,12 @@ Choose by the outcome of the work, then `update_task` with that column's slug:
 
 | The outcome | Column |
 |---|---|
-| The work is complete and in place, with nothing left for anyone to check: the change is live on the production site (put there by the person or by Publish), or a change that needs no review (a setting applied, a document written and filed) | **done** |
-| The code change is merged into staging and waits for a person to put it live | **ready to publish** |
+| The work is complete and in place, with nothing left for anyone to check: the change is live on the production site (put there by a release), or a change that needs no review (a setting applied, a document written and filed) | **done** |
+| The code change is merged into staging and waits to go live with a release | **ready to publish** |
 | The work is complete and waits for someone else: a pull request waiting for a review GitHub requires, or one into the production branch in a project without staging, a build published to a preview or test environment for checking, a change waiting for approval | **review** |
 | The work is not complete, or a point is still only acknowledged | **in progress** (it stays) |
 
-When the change later goes live (the person tells you, or you see it merged into the production branch), move the task to done, and for a changed public page record it in its SEO report (`improve-seo`, section 7). Where Makeitship's Publish closes the tasks it releases, it does that itself.
+A release moves its tasks to done when it goes live (`release`); you do not move them yourself. When a task changed a public page and you see it go live, record that in the page's SEO report (`improve-seo`, section 7).
 
 The answer of `update_task` may carry `insight_open`: points of the insight with no report yet, or a note that the insight changed. Treat it as Section 4 not finished: close those points, then set the status again if the outcome changed.
 
@@ -143,7 +143,7 @@ Then tell the person, in a few lines: what was done, where to see it (the link),
 | "Checks are green; the merge is the person's" | Merging into staging is your job. |
 | "The merge was blocked; I'll move the task to review" | A blocked merge is a failure to clear: say what stopped it and what gets past it, in the same message. |
 | "Merged into staging, so the task is done" | It is ready to publish. Done is when the change is live. |
-| "They asked me to put it live; I'll merge into main" | A person puts production live. Tell them how it goes live here. |
+| "They asked me to put it live; I'll merge into main" | Putting it live is a release: follow `release`. Never a merge into main from a task. |
 | "There is no staging, so the pull request goes into main" | Recommend staging first. Only their explicit refusal, recorded on the task, allows it. |
 | "It's a one-line fix; I'll push it straight to staging" | Every change goes through a branch and a pull request. |
 | "It's only a revert, or a quick fix on the side; it needs no task" | Every pull request carries one task's work and is attached to it. A revert of a change not yet live goes on that change's task; anything else gets a task of its own. |

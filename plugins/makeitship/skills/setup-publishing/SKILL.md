@@ -1,7 +1,8 @@
 ---
 name: setup-publishing
 description: >
-  Set up Makeitship's Publish for a project: after the person connects GitHub on the Releases
+  Set up Makeitship's Publish, the next level of delegation after the agent's own releases
+  (reached from Start Publish setup or a task): after the person connects GitHub on the Releases
   page, add the deploy files for their host (Vercel, Netlify or Cloudflare Workers), a staging
   copy on the host, the host's key in GitHub and the host's own deploys turned off, check the
   work locally with the platform's own readiness checks, and ask Makeitship to check again until
