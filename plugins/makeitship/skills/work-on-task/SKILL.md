@@ -62,6 +62,8 @@ The plan holds:
 
 A point that has no place in this task is still a step: the step is to dispute it, with the reason against its intent.
 
+**A change to a public page is a search change.** When the task changes the address, the title, the headings or the main text of a page people reach from search, the plan holds `improve-seo`'s steps for it (its section 7): the page's queries read before the change, and its SEO report updated when the change goes live.
+
 **A change a person will see gets a design round before the build, insight or not.** When the task adds or changes anything visible in the interface (a page, screen, element, state, layout, text or animation), the plan's first building step is a round of `design-directions` on a canvas, and nothing visible is built until that skill's gate is passed: the person has picked a direction, the motion question is answered, and on a yes the motion round is done — or, for a small change (one element, one state), its reduced round is done, with the motion question answered when the element appears, disappears or changes. A direction picked earlier, in `create-task`, with any of these still owed is not finished: run what is owed first. That skill says when the round may be skipped: a finished design to build as drawn, a concrete asset in the product's style (made by `create-asset`), or the person saying so. The decision is never yours: reusing existing blocks, a shape agreed in words or a change that is cheap to redo are not reasons. Waiting for that choice is not a ceremonial gate: which look ships is theirs. An insight point that asks for the round is this step, reported when it ends.
 
 ## 3. Build
@@ -118,7 +120,7 @@ Choose by the outcome of the work, then `update_task` with that column's slug:
 | The work is complete and waits for someone else: a pull request waiting for a review GitHub requires, or one into the production branch in a project without staging, a build published to a preview or test environment for checking, a change waiting for approval | **review** |
 | The work is not complete, or a point is still only acknowledged | **in progress** (it stays) |
 
-A release moves its tasks to done when it goes live (`release`); you do not move them yourself.
+A release moves its tasks to done when it goes live (`release`); you do not move them yourself. When a task changed a public page and you see it go live, record that in the page's SEO report (`improve-seo`, section 7).
 
 The answer of `update_task` may carry `insight_open`: points of the insight with no report yet, or a note that the insight changed. Treat it as Section 4 not finished: close those points, then set the status again if the outcome changed.
 
