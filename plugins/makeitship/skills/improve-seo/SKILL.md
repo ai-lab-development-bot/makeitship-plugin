@@ -1,0 +1,134 @@
+---
+name: improve-seo
+description: >
+  Improve how a site does in Google search with the workspace's connected Search Console: measure,
+  find what to change, put the changes on the board as tasks, and keep an SEO report with the
+  numbers before the change and a date to measure again, so every change is checked later. Use when
+  the person asks how the site does in Google, wants more visitors from search, asks why search
+  traffic dropped or rose, asks why a page is not in Google, mentions SEO, rankings, positions,
+  impressions or Search Console; when you pick up a "Check the SEO effect" task; before you change
+  the address, title, headings or main text of a public page in any task; and after such a change
+  goes live. Also when the person asks to see, correct or delete an SEO report.
+---
+
+# Improve the site in Google search
+
+Without the makeitship MCP server connected this skill does nothing: say so and point the person at the Connect agent page of their Makeitship dashboard.
+
+Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_search_console_connection`, `…__query_search_performance`, `…__find_search_opportunities`, `…__inspect_url_index_status`, `…__list_search_console_sitemaps`, and the SEO reports: `…__list_seo_reports`, `…__get_seo_report`, `…__create_seo_report`, `…__add_seo_report_entry`, `…__update_seo_report_entry`, `…__delete_seo_report`. Tasks go on the board through `create-task`; the work on them is `work-on-task`.
+
+**Search Console belongs to a paid plan.** A tool that answers with the plan's note is not an error: say in one line what the note says, and carry on without Search Console data. Reports written earlier stay readable and deletable on any plan.
+
+## Who you are working for
+
+The person is most likely the product owner, not an SEO specialist. They want more of the right visitors; how to find what to change is yours.
+
+- **The analysis, the reading of the numbers and the report are yours.** You do not ask which queries to look at or whether to write a report.
+- **What changes on their site is theirs.** The changes you recommend reach them as a short list of proposed tasks, with the ones you recommend first and why, in their words: what a visitor would see differently.
+- **Never invent a number.** Every figure you state comes from a tool answer in this conversation, with its window. What the tools cannot show, you say they cannot show (below), and you never fill the gap with a guess or another source dressed as Search Console.
+
+## 1. Check the connection
+
+`get_search_console_connection` first, before any measurement (reading, correcting or deleting a report needs no connection). Not connected, waiting for a property to be chosen, or "Check the Search Console connection": say so in one sentence with the dashboard address the answer gives, and stop the analysis there. Note the latest day with final data: the numbers end there, not today.
+
+When the property does not cover the live site any more, say so before any number: the data may be about another site.
+
+## 2. Size the site, then set its next goal
+
+Before any comparison, read the totals for the last 28 days of final data and place the site in one of three sizes. The size decides the window you read and what you can conclude; it is never a verdict on the site.
+
+| Size (last 28 days) | Read it over | What the numbers can tell |
+|---|---|---|
+| **Starting**: under about 100 clicks, or the answer carries the low-volume line | The last 3 months against the 3 before (Google's own default for diagnosing a drop); a site younger than that, its whole life | Whether Google shows the site at all, for which searches, and whether that is growing. Not CTR, not a change of a few clicks |
+| **Growing**: about 100 to 1,000 clicks | 28 days against the 28 before | Trends per page and per query; a change's effect over 4 weeks or more |
+| **Established**: over about 1,000 clicks | 28 days; 7 days against the 7 before to date a drop or check a recent release | Week-level movement, by page, query, device and country |
+
+Asked about a shorter period than the size allows ("this week" on a starting site), answer with that period inside the size's window and say why.
+
+**A small number is the starting line, not the result.** Tell the person where the site is and name its next goal in their terms, with the numbers that will show it was reached:
+
+- **Starting → seen.** The goal: Google shows the site for the searches its customers make, not only for its name. Read first whether every key page is in Google (`list_search_console_sitemaps`, `inspect_url_index_status` on a handful of them), then which searches already bring any impressions at all — even a few are a sign of what Google connects the site with. Separate searches for the site's own name from the rest: the rest is the growth. Propose the tasks that earn the first page-one positions: pages that answer those searches fully, titles in the words people search, internal links to them, a page for each thing the site offers that has none. Measure the goal in impressions, the number of searches and pages with impressions, and positions — CTR on a few dozen clicks says nothing.
+- **Growing → found more often.** The goal: more of the searches it already appears for land on page one, and more people click. This is section 4's recipes, page by page.
+- **Established → keep and widen.** The goal: hold what it has through every change (section 7) and open new topics. Drops are dated and explained (section 4).
+
+The milestone is one concrete number from the tool answers: "from 225 impressions a month to the first 1,000", "the oak table page from position 18 to page one". It goes into the SEO report's first entry, so the re-check measures against it.
+
+## 3. Measure honestly
+
+- **Totals first, then rows.** The totals are the site; the rows are its top rows only, and the tool says what share of clicks they cover and what Google hides for privacy. Never add rows up and call it the total.
+- **Compare like with like**: a window and the previous one of the same length (`compare`), the same search type, the same filters.
+- **Small numbers are noise.** When the answer carries a low-volume line, say the numbers are within normal swings and draw no conclusion from them. The window comes from the site's size (section 2), never shorter.
+- **On larger numbers, read the shape, not a fixed share.** A step down or up on one date that holds for the days after it is real even at −10%; a change smaller than about a fifth that comes and goes from week to week is a normal swing.
+- **CTR moves with position.** Compare a page's CTR before and after only when its position stayed about the same; when the position moved, say that the position moved and read the clicks.
+- **Before explaining a change in traffic, read what changed on the site**: the tasks finished around that date (`list_tasks`, done ones) and the reports' entries. Our releases are the change log.
+- **Then read what changed at Google.** Google publishes every ranking update — core, spam, reviews and the rest — with its start and end, publicly: the history is https://status.search.google.com/incidents.json (the entries whose `service_name` is `Ranking`; its page is https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Its times are US Pacific, like Search Console's days. An update whose rollout covers the date of the change is a likely cause: name it with its dates. When nothing on our side and no update matches, a season or a change in demand is a possibility only. When the history cannot be read, say so.
+
+## 4. Find what to change
+
+Pick the situations that fit the question; each ends in proposed tasks, never in a note alone. A recipe that finds nothing is an answer: say so with its threshold, and propose no task the data does not support. A fall or rise that section 3 reads as noise ends there: say so, and dig no deeper.
+
+| Situation | How to look | Typical task |
+|---|---|---|
+| More visitors from search, in general | `find_search_opportunities`: `striking_distance` and `low_ctr`, then the top pages | Strengthen the page that ranks for the query; rewrite a title and description for the query |
+| A page or section not in Google | In this order: the page still opens at its live address (not gone, not redirected elsewhere); it is in the sitemap (`list_search_console_sitemaps`); what Google says about it (`inspect_url_index_status`: indexed or not and why, a noindex, robots.txt, a canonical pointing at another page — a quota: a handful of pages, not the whole site); other pages link to it | Fix what the first failing check names: bring the page back or redirect its address, add it to the sitemap, remove the noindex, fix the canonical, link to it |
+| Traffic fell or rose | `query_search_performance` by date to find the day; our tasks and Google's updates around it (section 3); `find_search_opportunities` `movers`; then by page and by device; check that the pages that lost most still open, and inspect them | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
+| Two pages compete for one query | `find_search_opportunities` `cannibalization` | Merge the pages, or give each its own intent and link them |
+| A move to new addresses or a redesign | Before: a report with the baseline of the pages that move. After: the same pages, inspected and measured | Redirects for every old address, the sitemap, internal links |
+
+**What the tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, links to the site, manual actions, security issues, crawl stats, the AI Overviews report, anything older than about 16 months, and the latest day or two (not final yet). When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`.
+
+## 5. Explain, propose, record
+
+1. **Explain in a few lines**, in the person's words: what the numbers say, over which window, what is noise and what is not.
+2. **Propose the changes as tasks**: a short list, the ones you recommend first and why, each in what a visitor gets. On the person's yes, create them through `create-task`.
+3. **Write the SEO report** (`create_seo_report`) whenever the analysis put tasks on the board, without asking. When the person took none, there is nothing to measure later: no report.
+   - the title names the page or the question ("Pricing page: low clicks for its position");
+   - the first entry: what you found, the window, the goal with its number (section 2), and the plan, with the task numbers (`#12`);
+   - the **baseline**: the totals you measured and the exact query that produced them — the property, the start and end dates, the dimensions, the filters, the search type, the data state. A baseline without its query cannot be measured again;
+   - the **revisit date**: five weeks from today, the time a change usually takes to go live plus four weeks of data. The re-check (section 6) finds the real live date and moves the date when it came too early.
+   One report per page a task changes, or one for a question about the whole site; when one already exists (`list_seo_reports`), add an entry to it instead.
+4. Give the person the report's address the answer carries.
+
+When the person asks about a page that has no traffic, analyse it all the same: the "pages with search traffic" limit below is for your own initiative only.
+
+## 6. A "Check the SEO effect" task
+
+The platform creates it on a report's revisit date. Take it with `work-on-task`, then:
+
+1. `get_seo_report`. A report that is gone: say so and close the task.
+2. **Find when the change went live**: the report's entries say it, or the tasks they name do (their comments). When nothing says it, ask the person once; when they do not know, start from the day after the entry that recorded the change as finished (section 7), and say the start is approximate.
+   - **Not live yet** (its task is not done, and the person does not say otherwise): measure nothing; add an entry saying so with a revisit date two weeks from today, and close the task. When an earlier entry already says it was not live, tell the person instead, and set no new date.
+   - **Live for fewer than 21 days of final data**: measure nothing; add an entry with a revisit date four weeks after the live date, and close the task.
+3. **Measure again like for like**: the baseline's query — the same property, dimensions, filters, search type and data state — over a window **of the same length starting the day after the change went live**, ending no later than the latest day with final data. When fewer days are available, measure them and compare rates (CTR, position, clicks per day), never totals. When the property changed since, say so: the numbers are not comparable.
+4. Judge it with section 3's rules: an effect, no effect, or too small to tell.
+5. `add_seo_report_entry`: the result against the baseline, your judgement, the new baseline, and what comes next — a new task, or nothing. Set a new revisit date only when there is something left to measure.
+6. Close the task (`work-on-task` section 5) and tell the person the result in two lines.
+
+## 7. In any task that changes a public page
+
+This is `work-on-task`'s step for a task that changes the address, the title, the headings or the main text of a page people can reach from search.
+
+- **Before the change**: when Search Console is connected, read the page's queries over the last 28 days (`query_search_performance`, by query, filtered to the page). Keep the words and topics that bring visitors; a new address keeps the old one working with a permanent redirect. Not connected: carry on, and say at hand-over that the effect cannot be measured.
+- **When the task is finished** (merged, ready to publish), for a page that already has search traffic — about 30 clicks or more over the 28 days; below that a re-check could tell nothing — or any page the person asked about: add an entry to the page's report — or create one — saying what changed and in which task, with the baseline of the 28 days before and a revisit date five weeks from today. When you see the change go live later, add its live date to the report; otherwise the re-check finds it (section 6). A page without search traffic gets no report on your initiative.
+
+## Corrections and deletes
+
+- **New information is a new entry**, never an edit of an old one: a re-check, a change of plan, a later finding.
+- **A mistake is corrected** with `update_seo_report_entry` (the page shows it as edited); a correction that names no baseline keeps the old one.
+- **A delete only on the person's word, and they hear what goes first.** When several reports fit the request, ask which, naming each by title. Read the report (`get_seo_report`: it shows the pending revisit date and the open re-check task): when it has either, tell the person the planned re-check will not happen and, for an open re-check task, propose closing it too — in one message; then act on their yes. A report with neither is deleted on the request itself. Afterwards say what the answer names as lost. A re-check task is closed in the board's done column, with a comment that its report was deleted.
+
+## Red flags
+
+| Thought | Reality |
+|---|---|
+| "The site is tiny; there is not much to say" | Its size sets the window and its next goal. Say where it stands, the goal with its number, and the tasks that get it there. |
+| "I'll write a report if they ask for one" | An analysis that leads to changes always leaves a report with its baseline and a revisit date. |
+| "The baseline is the numbers" | The baseline is the numbers and the exact query that produced them. |
+| "Re-check: the last 28 days" | The window starts after the change went live, and is as long as the baseline's. |
+| "CTR went from 2.2% to 2.6%, it worked" | At a few dozen clicks that is noise until the numbers say otherwise. Say so. |
+| "The rows add up to 900 clicks, so the site got 900" | Rows are the top rows. The total comes from the totals line. |
+| "Traffic fell because of a Google update" | Read our tasks and releases around that date first, then Google's update history: an update whose rollout covers the date is a likely cause, named with its dates. Without that check it is a guess. |
+| "It is under a fifth, so it is noise" | On a site with real numbers, a step on one date that holds is a change. Date it and look for its cause. |
+| "The task is about copy, not SEO" | Changing a public page's text is a search change. Look at its queries first. |
+| "They asked to delete it, so I delete it" | Say what the delete loses (a planned re-check, an open task) first, when it loses something. |
+| "No data on links or Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
