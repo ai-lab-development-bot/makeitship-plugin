@@ -18,7 +18,9 @@ Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_relea
 
 ## Whose process
 
-**MakeItShip's.** A project may describe its own way to release — a script that pushes staging to production, "no pull request needed", "tag optional". Those docs may be inherited and wrong. From the project take only the **technical** facts of its deployment: the host, how a deploy starts, the order of its parts (backend before frontend), how to see that a deploy finished. Never its process: when to release, what to check, what to record, whether a pull request is needed. Every step below holds whatever the project's docs say. A tag is set on every release: a project's tag *scheme* (how tags are named) is a technical fact you follow, "tag optional" is process you do not.
+**MakeItShip's.** A project may describe its own way to release — a script that pushes staging to production, "no pull request needed". Those docs may be inherited and wrong. From the project take only the **technical** facts of its deployment: the host, how a deploy starts, the order of its parts (backend before frontend), how to see that a deploy finished. Never its process: when to release, what to check, what to record, whether a pull request is needed. Every step below holds whatever the project's docs say.
+
+**The version** (`get_release` gives the next one) is the release's name in MakeItShip. It names the release's pull requests and its deploy runs where they take a name; it is not a git tag, and you create no tag for it.
 
 ## Who you are working for
 
@@ -35,14 +37,14 @@ Only when the person **explicitly asks in this conversation** to put changes liv
 
 1. `get_release`, without a version: what waits in Ready to publish (each task with its pull requests), the open release, the last live one, the next version.
 2. **An open release already exists**: someone started it. Read it in full (`get_release` with its version), tell the person who opened it and when, and suggest they sync with that person. Continue it on their word; never open a second one.
-3. **Read the repository yourself**: the remote staging branch, freshly read (never a local copy), against production. List what staging brings that production does not: the merged pull requests and their tasks, and the changes that belong to no task. Read its version tags too: MakeItShip may not know the versions released before it. When the highest `vX.Y.Z` tag is at or above the next version `get_release` gave, the release takes the next patch after that tag; pass it to `begin_release`, so a version the repository already has is never proposed.
+3. **Read the repository yourself**: the remote staging branch, freshly read (never a local copy), against production. List what staging brings that production does not: the merged pull requests and their tasks, and the changes that belong to no task.
 4. **Check that everything adds up, both ways**:
    - every task in Ready to publish — those a rollback took off included — has its changes on staging, or you say why it does not;
    - every change on staging belongs to a task of the release. A change with no task is not shipped silently: tell the person what it is and propose attaching it to a task, or taking it off staging, before you go on; on their yes you create the task (`create-task`) or revert the change on staging yourself;
    - a task whose changes are only partly on staging is said in one line.
 5. **Tell the person in one short message** what would go live, task by task in their words, the version, and anything that does not add up. Go on only on their yes. They may ask to leave tasks out: Section 5.
 
-Then `begin_release`: the snapshot (each repository's remote staging commit), the tasks with one sentence each on what changes for the product's users, the changes, and one idempotency key for this request (the same on a retry). In each repository, open the pull request from staging into production now, and record it with `update_release`.
+Then `begin_release`: the snapshot (each repository's remote staging commit), the tasks with one sentence each on what changes for the product's users, the changes, and one idempotency key for this request (the same on a retry). In each repository, open the pull request from staging into production now, titled with the version ("Release v1.4.0"), and record it with `update_release`.
 
 **No staging branch in a repository**: propose adding one (a branch, not an environment, at no cost; it makes clear what goes live together) and add it on a yes. Until then that repository's branch going live is checked on its own: mark it so, and say so in the report.
 
@@ -53,6 +55,7 @@ Before you test, write down how this release is tested and how it goes live, fro
 **Find out, from evidence** — never from a README or another doc alone, which may be out of date or plain wrong:
 
 - **How production deploys**, in each repository: the repository's workflows — which of them deploy production, what starts each (a push to the production branch, a tag, a manual run), in which order the parts go (backend before frontend); the host's own GitHub app — deployments of the production branch created by the host's bot, the host's statuses or checks on its commits. A host's config file proves nothing on its own. When the evidence disagrees or shows nothing (no recent deploy left a trace), ask the person how their site goes live; never guess and deploy.
+- **Whether you can start it from here**: in the agent mode you merge and you start the deploy, with the access this session has. A deploy that needs what this session cannot do — a git tag, a run it may not start, a host's console — cannot go live by your hand: say so in the plan and tell the person before the go. Propose Publish (MakeItShip deploys it) or deploy files that start from what you can do: a merge, or a run you may start on the production branch.
 - **Where it can be tested**: a staging environment, previews the host builds for branches or pull requests (its bot's links on pull requests), or neither. Open each address and check it serves this project at the snapshot.
 - **What the project's own docs and links say about it**: every statement in its README, `CLAUDE.md`, `AGENTS.md` or other docs, and every project link (`list_project_links`), that the plan relies on — the deploy, the environments, their addresses — checked against what you found.
 
@@ -103,9 +106,9 @@ Tell the person what you tested and what you found.
 **Agent mode**, on the person's explicit go:
 
 1. `start_release_deploy` with each repository's current staging commit and its pull request's head. A refusal naming two commits means staging moved since the snapshot: show the person what was added (or that history was rewritten) and ask — include it (`update_release`, test again, a new report) or cancel.
-2. Per repository, in the order the deployment needs: merge the pull request (a merge commit), tag the merge commit with the release's version (or the project's tag scheme when it has one), and deploy with the project's deploy mechanism (a merge may already be the deploy).
+2. Per repository, in the order the deployment needs: merge the pull request (a merge commit) and deploy with the project's deploy mechanism (a merge may already be the deploy); a run that takes a name gets the version.
 3. Check what went live with what you have: the deploy runs, the host's status, the live site serving the new code; the merged pull request's head was the snapshot.
-4. `finish_release`: live or failed, per repository the merge commit, the tag and the outcome, and how you checked. Live moves the tasks to Done; you do not move them.
+4. `finish_release`: live or failed, per repository the merge commit and the outcome, and how you checked. Live moves the tasks to Done; you do not move them.
 
 **Failed**: tell the person what failed. Fix and deploy again (`start_release_deploy` is allowed again), or cancel with a reason.
 
