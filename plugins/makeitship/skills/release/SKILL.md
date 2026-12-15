@@ -98,6 +98,8 @@ Tell the person what you tested and what you found.
 
 ## 4. Go live
 
+**Before you ask for the go** — or, in the Publish mode, before you send the page — the release has its notes, written by you (Section 6).
+
 **Agent mode**, on the person's explicit go:
 
 1. `start_release_deploy` with each repository's current staging commit and its pull request's head. A refusal naming two commits means staging moved since the snapshot: show the person what was added (or that history was rewritten) and ask — include it (`update_release`, test again, a new report) or cancel.
@@ -119,14 +121,14 @@ A release is all of staging. Releasing part of it means taking the other tasks o
 2. **Check each one can be separated**: no releasing task depends on it, and its database changes allow it. A task that cannot be separated: record it (`record_release_leave_out`, cannot, with why and the person's question: go live with the others — always the first option — or the whole release waits). Only their answer to go live with the others lets the release go live.
 3. **Take them out** with one pull request into staging that reverts them, naming each task; comment on each task "Left out of release vX: off the test site until it is live, PR #…". Record it (taking_out, then left_out with the pull request).
 4. New snapshot, test, report, go — as above.
-5. **Put them back** after the release, with one pull request into staging that reverts the revert. Before merging, check where the release's fixes and each task touch the same thing: no overlap → check briefly that each still does what its *Done when* says; an overlap both can live with → adapt in the same pull request and say what changed; an overlap that changes what a task does → stop and bring it to the person as a question on that task. Comment on each task "Back on the test site, PR #…" with the outcome; record it (back).
-6. The release is not finished until every left-out task is back, or kept out by the person's decision: when they want a task to stay off the test site for now, record it as left_out with the question whether it stays out, keeping it out as the first option, and record their answer with `decide_release`. This also holds when the release is cancelled or fails. A new release cannot open before.
+5. **Put them back** after the release, with one pull request into staging that reverts the revert. Before merging, check where the release's fixes and each task touch the same thing: no overlap → check briefly that each still does what its *Done when* says; an overlap both can live with → adapt in the same pull request and say what changed; an overlap that changes what a task does → stop and bring it to the person as a question on that task. Comment on each task "Back on the test site, PR #…" with the outcome; record it (back). Putting them back is a standard step of every release: do it without asking the person.
+6. The release is not finished until every left-out task is back on the test site. This also holds when the release is cancelled or fails. A new release cannot open before. Never keep a left-out task off the test site as part of the release, and never ask the person whether it should stay out: the board would show it ready while its code is not on staging. When the person wants a task kept off the test site, that is a separate request about that task, handled after the release is finished, never one of its decisions.
 
 ## 6. Continue, cancel, notes, comments
 
 - **"Continue release vX"**: read its `next_steps` and do them in order; where a step is the person's, ask them.
 - **Cancel** only on the person's word, always with a reason: `cancel_release`.
-- **Release notes** (`set_release_notes`): only when the person asks, or offered once. For the product's users, by benefit: a short title and a few lines, no file names, pull request numbers or internal terms. They are one version; the person edits them on the page.
+- **Release notes** (`set_release_notes`): every release has them, a hotfix included. Write them yourself, without asking, once what goes live is settled and before the go, from each task's sentence on what changes for the product's users; write them again when the release's tasks change (a task left out or taken in). For the product's users, by benefit: a short title and a few lines, no file names, pull request numbers or internal terms. They are one version; the person edits them on the page.
 - **Comments** on the release: threads one reply deep, resolved as a whole. As in Section 3 — tell the person, act on what you agree, reply with what you did, then resolve the thread. Write a comment or a reply only when the person asks or to say what you did; change or delete only your person's comments, and only when they ask. The release does not go live while a thread is open.
 
 ## 7. A hotfix
@@ -161,3 +163,5 @@ Only when the person explicitly asks to roll back.
 | "Publish is on, I'll press it for them" | A person publishes. Send the page. |
 | "The site is broken; I'll force-push main back" | Roll back through a revert pull request, check the site, then record it. |
 | "I'll move the released tasks to Done" | `finish_release` (or Publish) moves them. |
+| "The person agreed to the release, so the left-out task can stay off staging" | Put it back after the release, without asking. Keeping it off is a separate request about the task. |
+| "Nobody asked for release notes" | Every release has them: write them before the go. |
