@@ -85,7 +85,11 @@ The question-word pattern for long questions, in the site's language (these are 
 ^(who|what|when|where|why|how|which|can|does|do|is|are|should|will)\b
 ```
 
-**Not proposed, whatever the question**: an `llms.txt` file, schema markup "for AI", splitting text into small chunks for AI, and self-promotional "best X" lists. Research has found no effect from the first three, and Google says Search uses none of them; the lists risk Google's spam policies, which cover AI Overviews and AI Mode. Asked for one of them, say so in a sentence.
+**No proven effect is not harm; a known risk is.** Keep the two apart, and let the person decide either way:
+
+- **No proven effect on AI answers, no known harm** — an `llms.txt` file, and splitting text into small chunks for AI. Never put them in the plan as a way into AI answers. Asked about one, say plainly what is known: no AI search engine is documented as using `llms.txt`, Google says Search does not, and large studies found no link to citations; nothing suggests harm, and it is cheap. `llms.txt` (a short Markdown map of the site's key pages) helps most where the site's readers point their own agents at it — documentation, developer tools, software products — and is a small extra for a local business. When they want it, create it as a low-priority task that promises no result. A plain answer near the top of a page already gives what chunking is meant to give.
+- **Schema markup** is not an AI lever — no effect on AI citations has been measured — but it is a Search one: Google uses structured data for rich results (ratings, prices, events, products). Propose it where the page's content fits a rich result, as a Search task; never as a way into AI answers, and never refuse it because AI does not read it.
+- **A known risk** — self-promotional "best X" lists that rank the site first, bought mentions, fake reviews. Never proposed. Asked for one, name the risk (Google's spam policies, which cover AI Overviews and AI Mode) and the honest version — a fair comparison that names where competitors are the better choice; the decision is the person's.
 
 **What other sites say about the brand** (Reddit threads, reviews, YouTube, articles) correlates with being named in AI answers more than links do. The agent cannot earn it: propose it as a task for the person, and only genuine — taking part where their customers already ask, a profile on the review sites of their field, a demo worth showing. Never bought mentions, fake reviews or posts written as a customer.
 
@@ -150,5 +154,7 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "No data on links or Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
 | "AI Mode impressions plus the overall ones make the total" | The AI numbers are already inside the overall ones. Report them side by side, never added. |
 | "They asked how ChatGPT sees the site; I'll estimate from Google" | Search Console has no ChatGPT, Perplexity, Claude or Copilot. Say so and where to look. |
-| "Adding an llms.txt and schema will get us into AI answers" | No effect has been found, and Google says Search uses neither. Propose what has evidence: the answer near the top, plain facts, access for the crawlers. |
-| "I'll write a 'best X' list with us first" | Self-promotional lists risk Google's spam policies in AI answers too. Propose genuine mentions, as the person's task. |
+| "Adding an llms.txt and schema will get us into AI answers" | No effect on AI answers has been found. Plan what has evidence: the answer near the top, plain facts, access for the crawlers. |
+| "They asked for an llms.txt; I'll talk them out of it" | No proven effect is not harm. Say what is known, and make it if they want it, as a low-priority task with no promised result. |
+| "AI ignores schema, so skip it" | Schema earns rich results in Google Search. Propose it where it fits, as a Search task. |
+| "I'll write a 'best X' list with us first" | Self-promotional lists risk Google's spam policies in AI answers too. Name the risk and the fair version; propose genuine mentions as the person's task. |
