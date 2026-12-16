@@ -424,11 +424,14 @@ comment are removed with it.
 
 ## Step 5 — Create it
 
+If the new task grows out of an existing one, read the earlier task before
+creating the new one. When it has a confirmed handover, put its task link in the
+new description. For an editable earlier task, add the agreed relation after
+creating the new task.
+
 Call `create_task` (`mcp__plugin_makeitship_makeitship__create_task`) with:
 
-- `assignee: "expert"` only when the person asked to hand the task to the Makeitship team
-  (their team of experts does it instead of the agent); otherwise leave it out — a task
-  starts with the person you work for.
+- Leave `assignee` out so the task starts on the person side.
 - `assignee_user_id` only when the person said the task is someone else's ("create it for
   Olena"): find them in `list_workspace_people` by name; when the name fits more than one
   person, or nobody, ask which one, naming each with their email, before creating the task.
@@ -449,8 +452,9 @@ tracked as part of a bigger one. Then, once it is created, link the two with
 `add_task_relation` (`mcp__plugin_makeitship_makeitship__add_task_relation`): `kind`
 `subtask` with the parent's `number` and the new task's `related_number` when it is part
 of the other one, `related` when they only belong together. Only when the other task
-exists on the board and the link is what the person said or plainly meant; never from
-a guess. A document the task points at is a link in its text (Step 2.5), not a resource.
+exists on the board, its handover state allows relationship changes, and the relation
+is what the person said or plainly meant. A document the task points at is a link in
+its text (Step 2.5), not a resource.
 
 ## Report back
 
@@ -459,9 +463,13 @@ the answer, shown as `#12` on the board) and its title — the column it landed 
 priority. When the answer carries a `url`, make the name the link: `[#12 Title](url)`
 opens the task on their board. If they chose to attach a screenshot or file themselves
 (2b), that link is where they add it. The number and the title are how people know a task; never name it by any other
-identifier. If a second task was created, the same line for it, and the link between the
-two when one was made ("part of #12"). Replies appear as comments
+identifier. If a second task was created, give it the same line. Mention any task
+relation you saved ("part of #12"). Replies appear as comments
 they can read with `track-tasks`. Do not poll; the person asks when they want an update.
+
+When the request includes expert help, finish the agreed task creation, including links
+and relations, and give the original task's number to `expert-delegate`. If that skill
+sent you here to create the task, return to the same handover draft with the new number.
 
 ## When the call is refused
 

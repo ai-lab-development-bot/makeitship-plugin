@@ -30,8 +30,9 @@ codex mcp login makeitship
 - `setup-publishing` — sets up Makeitship's Publish for a project once GitHub is connected on the Releases page: the deploy files for Vercel, Netlify or Cloudflare Workers, a staging copy on the host, the host's key in GitHub and its own deploys turned off — each host step checked against the host's current docs first — then checks the work with the platform's own readiness checks (a bundled script; needs Node) and asks Makeitship to check again until Publish is on. It never merges into the production branch or asks for a key in the chat; a hard case goes to a Makeitship expert as a task.
 - `work-with-insights` — reads a task's Development Insights (the points the team's catalog raised for it, each with what to do and why), every point part of the work: each taken critically, placed at its stage, done through the skill it names or disputed with a reason, and reported on; a task from the board is never worked without its insight.
 - `track-tasks` — reads the board by its own statuses, what a task says, what it is linked to (sub-tasks, a parent, what blocks it, related tasks, the links on it) and its replies; a comment back, a move between columns, a link between two tasks, a pull request or document attached to one.
+- `expert-delegate` — reviews an expert handover on the original task and confirms after you approve it. When work exists, it reviews any directions and progress comment. It uses `create-task` when the request needs an original task.
 
-All four need the server connected; without it they say so. The board's statuses are your workspace's own (rename, recolour, add your own under Task settings in the dashboard).
+These skills need the server connected; without it they say so. The board's statuses are your workspace's own (rename, recolour, add your own under Task settings in the dashboard).
 
 ## Engineering skills
 
