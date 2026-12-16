@@ -6,7 +6,8 @@ description: >
   numbers before the change and a date to measure again, so every change is checked later. Use when
   the person asks how the site does in Google, wants more visitors from search, asks why search
   traffic dropped or rose, asks why a page is not in Google, mentions SEO, rankings, positions,
-  impressions or Search Console; when you pick up a "Check the SEO effect" task; before you change
+  impressions or Search Console, AI Overviews, AI Mode, GEO, or whether AI assistants cite or
+  recommend the site; when you pick up a "Check the SEO effect" task; before you change
   the address, title, headings or main text of a public page in any task; and after such a change
   goes live. Also when the person asks to see, correct or delete an SEO report.
 ---
@@ -47,7 +48,7 @@ Asked about a shorter period than the size allows ("this week" on a starting sit
 
 **A small number is the starting line, not the result.** Tell the person where the site is and name its next goal in their terms, with the numbers that will show it was reached:
 
-- **Starting → seen.** The goal: Google shows the site for the searches its customers make, not only for its name. Read first whether every key page is in Google (`list_search_console_sitemaps`, `inspect_url_index_status` on a handful of them), then which searches already bring any impressions at all — even a few are a sign of what Google connects the site with. Separate searches for the site's own name from the rest: the rest is the growth. Propose the tasks that earn the first page-one positions: pages that answer those searches fully, titles in the words people search, internal links to them, a page for each thing the site offers that has none. Measure the goal in impressions, the number of searches and pages with impressions, and positions — CTR on a few dozen clicks says nothing.
+- **Starting → seen.** The goal: Google shows the site for the searches its customers make, not only for its name. Read first whether every key page is in Google (`list_search_console_sitemaps`, `inspect_url_index_status` on a handful of them), then which searches already bring any impressions at all — even a few are a sign of what Google connects the site with. Separate searches for the site's own name from the rest — Google's own split, `brandedClassification` (from 21 February 2026), over guessing from the words: the rest is the growth. Propose the tasks that earn the first page-one positions: pages that answer those searches fully, titles in the words people search, internal links to them, a page for each thing the site offers that has none. Measure the goal in impressions, the number of searches and pages with impressions, and positions — CTR on a few dozen clicks says nothing.
 - **Growing → found more often.** The goal: more of the searches it already appears for land on page one, and more people click. This is section 4's recipes, page by page.
 - **Established → keep and widen.** The goal: hold what it has through every change (section 7) and open new topics. Drops are dated and explained (section 4).
 
@@ -56,7 +57,8 @@ The milestone is one concrete number from the tool answers: "from 225 impression
 ## 3. Measure honestly
 
 - **Totals first, then rows.** The totals are the site; the rows are its top rows only, and the tool says what share of clicks they cover and what Google hides for privacy. Never add rows up and call it the total.
-- **Compare like with like**: a window and the previous one of the same length (`compare`), the same search type, the same filters.
+- **Compare like with like**: a window and the previous one of the same length (`compare`), the same search type, the same scope, the same filters.
+- **Google's AI features are their own numbers.** `scope: generativeAi` reads AI Overviews and AI Mode together (they cannot be told apart), from 18 May 2026, with no position. They are already inside the overall numbers: never add the two up, and never read an AI CTR against a position. Say which scope every number is in. The small-number rule below applies to them as to any other.
 - **Small numbers are noise.** When the answer carries a low-volume line, say the numbers are within normal swings and draw no conclusion from them. The window comes from the site's size (section 2), never shorter.
 - **On larger numbers, read the shape, not a fixed share.** A step down or up on one date that holds for the days after it is real even at −10%; a change smaller than about a fifth that comes and goes from week to week is a normal swing.
 - **CTR moves with position.** Compare a page's CTR before and after only when its position stayed about the same; when the position moved, say that the position moved and read the clicks.
@@ -74,8 +76,22 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 | Traffic fell or rose | `query_search_performance` by date to find the day; our tasks and Google's updates around it (section 3); `find_search_opportunities` `movers`; then by page and by device; check that the pages that lost most still open, and inspect them | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
 | Two pages compete for one query | `find_search_opportunities` `cannibalization` | Merge the pages, or give each its own intent and link them |
 | A move to new addresses or a redesign | Before: a report with the baseline of the pages that move. After: the same pages, inspected and measured | Redirects for every old address, the sitemap, internal links |
+| Long questions: Google shows the page for a question it does not answer | `query_search_performance` by query and page over the longest window (480 days), filtered with `includingRegex` to searches of eight words or more — `^(?:\S+\s+){7,}\S+$`; `{5,}` (six) for a starting site, `{9,}` (ten) for an established one — or starting with a question word (the pattern under this table), sorted by impressions. A miss: many impressions — about 100 or more, 50 on a starting site — and a CTR under 1%. Positions 8–15 first. Say the list is partial: Google hides rare searches, and long ones are often rare | Per page, the questions it should answer: each as a heading, answered in its first two sentences, the facts stated plainly. Similar questions grouped into one heading |
+| Seen, or not seen, in Google's AI answers | `query_search_performance` with `scope: generativeAi`, by page and by query, against the overall numbers of the same pages and window; then the pages with overall impressions and no AI ones. Check what AI crawlers get: `robots.txt` and the host's or CDN's bot settings do not shut out the search crawlers of the assistants (OAI-SearchBot, PerplexityBot, Claude-SearchBot, Bingbot — their training bots are a separate choice), and the page's main text is in the HTML without JavaScript | The answer near the top of the page; facts stated where they are used — numbers with units, dates, prices, definitions — each understandable within its own paragraph; a real update of figures that went stale, with its date; access for the crawlers above |
 
-**What the tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, links to the site, manual actions, security issues, crawl stats, the AI Overviews report, anything older than about 16 months, and the latest day or two (not final yet). When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`.
+The question-word pattern for long questions, in the site's language (these are English):
+
+```
+^(who|what|when|where|why|how|which|can|does|do|is|are|should|will)\b
+```
+
+**Not proposed, whatever the question**: an `llms.txt` file, schema markup "for AI", splitting text into small chunks for AI, and self-promotional "best X" lists. Research has found no effect from the first three, and Google says Search uses none of them; the lists risk Google's spam policies, which cover AI Overviews and AI Mode. Asked for one of them, say so in a sentence.
+
+**What other sites say about the brand** (Reddit threads, reviews, YouTube, articles) correlates with being named in AI answers more than links do. The agent cannot earn it: propose it as a task for the person, and only genuine — taking part where their customers already ask, a profile on the review sites of their field, a demo worth showing. Never bought mentions, fake reviews or posts written as a customer.
+
+**What the tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, links to the site, manual actions, security issues, crawl stats, anything older than about 16 months, the latest day or two (not final yet), and AI Overviews apart from AI Mode. When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`. **ChatGPT, Perplexity, Claude, Copilot and Gemini are not in Search Console**: say so, and point to where their traffic or citations can be seen — the AI Assistant channel in Google Analytics, AI Performance in Bing Webmaster Tools (Copilot). Never state or estimate a number for them.
+
+**Requesting indexing** after a page changed is the person's button in Search Console (URL Inspection → Request indexing); the connection only reads. Mention it in the task when a change should be seen soon.
 
 ## 5. Explain, propose, record
 
@@ -84,7 +100,7 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 3. **Write the SEO report** (`create_seo_report`) whenever the analysis put tasks on the board, without asking. When the person took none, there is nothing to measure later: no report.
    - the title names the page or the question ("Pricing page: low clicks for its position");
    - the first entry: what you found, the window, the goal with its number (section 2), and the plan, with the task numbers (`#12`);
-   - the **baseline**: the totals you measured and the exact query that produced them — the property, the start and end dates, the dimensions, the filters, the search type, the data state. A baseline without its query cannot be measured again;
+   - the **baseline**: the totals you measured and the exact query that produced them — the property, the start and end dates, the dimensions, the filters, the search type, the scope, the data state. A baseline without its query cannot be measured again. A baseline of Google's AI features carries `scope: generativeAi` and no position; an entry holds one baseline, so when the work is about AI answers, add the AI one as an entry of its own after the overall one, for the same pages and window;
    - the **revisit date**: five weeks from today, the time a change usually takes to go live plus four weeks of data. The re-check (section 6) finds the real live date and moves the date when it came too early.
    One report per page a task changes, or one for a question about the whole site; when one already exists (`list_seo_reports`), add an entry to it instead.
 4. Give the person the report's address the answer carries.
@@ -99,7 +115,7 @@ The platform creates it on a report's revisit date. Take it with `work-on-task`,
 2. **Find when the change went live**: the report's entries say it, or the tasks they name do (their comments). When nothing says it, ask the person once; when they do not know, start from the day after the entry that recorded the change as finished (section 7), and say the start is approximate.
    - **Not live yet** (its task is not done, and the person does not say otherwise): measure nothing; add an entry saying so with a revisit date two weeks from today, and close the task. When an earlier entry already says it was not live, tell the person instead, and set no new date.
    - **Live for fewer than 21 days of final data**: measure nothing; add an entry with a revisit date four weeks after the live date, and close the task.
-3. **Measure again like for like**: the baseline's query — the same property, dimensions, filters, search type and data state — over a window **of the same length starting the day after the change went live**, ending no later than the latest day with final data. When fewer days are available, measure them and compare rates (CTR, position, clicks per day), never totals. When the property changed since, say so: the numbers are not comparable.
+3. **Measure again like for like**: the baseline's query — the same property, dimensions, filters, search type, scope and data state — over a window **of the same length starting the day after the change went live**, ending no later than the latest day with final data. When fewer days are available, measure them and compare rates (CTR, position where the scope has one, clicks per day), never totals. When the property changed since, say so: the numbers are not comparable.
 4. Judge it with section 3's rules: an effect, no effect, or too small to tell.
 5. `add_seo_report_entry`: the result against the baseline, your judgement, the new baseline, and what comes next — a new task, or nothing. Set a new revisit date only when there is something left to measure.
 6. Close the task (`work-on-task` section 5) and tell the person the result in two lines.
@@ -132,3 +148,7 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "The task is about copy, not SEO" | Changing a public page's text is a search change. Look at its queries first. |
 | "They asked to delete it, so I delete it" | Say what the delete loses (a planned re-check, an open task) first, when it loses something. |
 | "No data on links or Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
+| "AI Mode impressions plus the overall ones make the total" | The AI numbers are already inside the overall ones. Report them side by side, never added. |
+| "They asked how ChatGPT sees the site; I'll estimate from Google" | Search Console has no ChatGPT, Perplexity, Claude or Copilot. Say so and where to look. |
+| "Adding an llms.txt and schema will get us into AI answers" | No effect has been found, and Google says Search uses neither. Propose what has evidence: the answer near the top, plain facts, access for the crawlers. |
+| "I'll write a 'best X' list with us first" | Self-promotional lists risk Google's spam policies in AI answers too. Propose genuine mentions, as the person's task. |
