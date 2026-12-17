@@ -32,6 +32,14 @@ For a task the person names, call `get_task` with its `number` and read its desc
 
 **A task on the Makeitship board comes with its Development Insights**, and `get_task` says so in its `insight` summary. Whenever you read a task to work on it — not only to answer what it says — take it through `work-on-task`: its insight read before the plan (`get_task_insights`), every point a step of the plan, done or disputed and reported, and the task moved to the status its outcome deserves. A task from this board is never worked without its insight — unless the workspace's plan does not include it (`insight.status: "not_in_plan"`): then the task is worked without it, and the person is told once that the step was skipped because of the plan.
 
+## When a task has a confirmed handover
+
+Before an ordinary task edit, move, reassignment, deletion, or direct link change,
+read `get_task` and check for a confirmed `handover`. To change a relationship,
+check both tasks. A confirmed handover locks these actions. Explain that the
+person can request changes for separate review in the task discussion. When they
+ask you to share a link or request in that discussion, use `add_task_comment`.
+
 ## What a task is linked to
 
 `get_task` answers two lists besides the comments. `relations` — the other tasks this one is linked to, each with a `kind`, a `direction`, and the other task's `number`, `title` and `status`:
@@ -56,7 +64,11 @@ Link only what the person said or what you did for that task; do not infer relat
 
 ## Commenting and moving
 
-When the person answers a question or adds information, call `add_task_comment` with the task's `number` and their words as Markdown. Confirm it was posted. Hand a task to the Makeitship team when the person says to (`update_task` with `assignee: "expert"`), and back the same way with `assignee: "person"` (it returns to the person it was with); confirm it in one line. Give a task to a teammate only on the person's explicit word ("give #12 to Olena"): find them in `list_workspace_people` by name; when the name fits more than one person, or nobody, ask which one, naming each with their email; then `update_task` with `assignee: "person"` and their `assignee_user_id`, and confirm it in one line. Never reassign a task on your own initiative. Move a task when the person says to (`update_task` with the `number` and `status` = the slug of the column they name), and move the tasks you work on yourself, as the work goes, the way `work-on-task` says: into work when you start, to review or done by the outcome. Do not ask before a move that is part of the work. A move answers `insight_open` when points of the task's insight still have no report: close them (`work-with-insights`). If a status slug is refused as unknown, call `list_task_statuses` again — the workspace changed it — and ask which column the person means.
+When the person answers a question or adds information for the discussion, call `add_task_comment` with the task's `number` and their words as Markdown. Confirm it was posted. During handover intake, keep answers with the draft brief. Post a separate comment or link from the intake only when the person asked to share it on the task.
+
+Use `expert-delegate` when the person asks to hand a task to the Makeitship team. To bring an existing Expert assignment with no confirmed handover back, use `update_task` with `assignee: "person"` on the person's explicit request. It returns to the person it was with.
+
+Give a task to a teammate only on the person's explicit word ("give #12 to Olena"): find them in `list_workspace_people` by name; when the name fits more than one person, or nobody, ask which one, naming each with their email; then `update_task` with `assignee: "person"` and their `assignee_user_id`, and confirm it in one line. Never reassign a task on your own initiative. Move a task when the person says to (`update_task` with the `number` and `status` = the slug of the column they name), and move the tasks you work on yourself, as the work goes, the way `work-on-task` says: into work when you start, to review or done by the outcome. Do not ask before a move that is part of the work. A move answers `insight_open` when points of the task's insight still have no report: close them (`work-with-insights`). If a status slug is refused as unknown, call `list_task_statuses` again — the workspace changed it — and ask which column the person means.
 
 ## Deleting
 
