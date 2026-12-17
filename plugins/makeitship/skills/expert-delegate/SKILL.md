@@ -102,21 +102,27 @@ can confirm now and share them later. Linked work follows its own access rules.
 
 ## 5. Handle the result
 
-- If `confirm_expert_handover` returns a refusal, tell the person the reason.
-  Keep the draft. If they correct the brief, get approval of the revision.
+- If the first `confirm_expert_handover` call definitively refuses, tell the
+  person the reason and keep the draft. If the pilot is temporarily unavailable,
+  relay the server's message as written and wait for the person to explicitly
+  confirm another attempt. If they correct the brief, get approval of the revision.
 - If the confirmation response is lost or uncertain, call `get_task` for the
   same workspace and task. If `handover.confirmation_id` matches the UUID you
   sent, the handover is saved. If a different ID is saved, report that handover.
   If the read succeeds and `handover` is null, retry with the same UUID and brief.
-  If the read fails or the workspace differs, keep the UUID and brief and report
-  that confirmation is unverified. If the read asks for sign-in, direct the person
-  to **Connect agent** before checking again.
+  If that retry is refused, relay its reason as written. If the original attempt
+  remains unresolved, keep the UUID and brief and report the original confirmation
+  as unverified. If the read fails or the workspace differs, keep the UUID and brief
+  and report that confirmation is unverified. If the read asks for sign-in, direct
+  the person to **Connect agent** before checking again.
 - If your handover is confirmed, use `add_task_comment` to post the reviewed
   progress summary when there is prior work. Include what is done, what remains,
   what the expert should do, and any agreed branch or link. If
   `add_task_comment` refuses, report the saved handover and the comment error
   separately. If its reply is lost, use `get_task` to check the discussion.
   If the comment is missing, say its status is unverified and wait before retrying.
-- If confirmation succeeds, link the original task and say the expert will post
-  an estimate or question there. Include timing if agreed. Use comments for
-  later scope requests and work references.
+- After a successful confirmation or a verified recovery with the matching receipt,
+  say the handover is confirmed and link the original task using its workspace-qualified
+  URL from `get_task`. Tell the person “We’ll review your handover and post an estimate
+  there within one business day.” The expert will ask there if they need clarification.
+  Use comments for later scope requests and work references.
