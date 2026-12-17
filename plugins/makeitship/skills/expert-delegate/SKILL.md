@@ -57,10 +57,13 @@ in their dashboard and stop.
   requester-supplied details about completed work, local changes and shared links.
 - With **No** or **I’m not sure**, review the existing task and skip directions
   and the approach.
-- Keep the requested deadline optional. If the requester gives a date before
-  today, ask for today or a later date, or leave it blank, before reviewing the
-  brief. Use the requester’s time zone when known. When it is unknown, the
-  server checks today in UTC.
+- Offer an optional requested deadline for every new handover. If the requester
+  has not already given a date or said to leave it blank, ask during intake
+  “Is there a delivery deadline you’d like to request? You can leave it blank.” Wait for
+  their answer before reviewing the brief. Ask even for a title-only task or a
+  task with no prior work. If they give a date before today, ask for today or a
+  later date, or let them leave it blank. Use the requester’s time zone when
+  known. When it is unknown, the server checks today in UTC.
 - If work exists, choose **Continue** or **Start over**, asking only if the
   person has not already answered. Include any optional directions they gave
   about what to keep, change, finish, review or redo. Prepare the progress
@@ -82,9 +85,9 @@ can confirm now and share them later. Linked work follows its own access rules.
 - Finish intake first. Treat an answer such as “Continue the existing work” as
   the approach selection. Then show the completed brief and ask for explicit
   approval in a separate turn. In every approval request, show the workspace,
-  linked task, prior-work answer, and any optional directions, deadline or
-  progress comment that will be shared. Show the approach only when
-  prior work exists. Explain that the current
+  linked task, prior-work answer, and any optional directions or progress
+  comment that will be shared. Show the requested date or **No deadline**.
+  Show the approach only when prior work exists. Explain that the current
   assignee stays in place until confirmation. The assigned expert then sees
   the task history, comments and files. Confirmation locks ordinary edits,
   reassignment, deletion and direct link changes. Comments stay open.
