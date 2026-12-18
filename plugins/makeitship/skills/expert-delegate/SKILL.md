@@ -89,8 +89,12 @@ can confirm now and share them later. Linked work follows its own access rules.
   comment that will be shared. Show the requested date or **No deadline**.
   Show the approach only when prior work exists. Explain that the current
   assignee stays in place until confirmation. The assigned expert then sees
-  the task history, comments and files. Confirmation locks ordinary edits,
-  reassignment, deletion and direct link changes. Comments stay open.
+  the task history, comments and files. Before asking for approval, explain that
+  the handover gives the Expert read access to other tasks and project information
+  in the workspace. That access continues after the assignment ends, and the
+  workspace owner can remove it in Team once the Expert has no active assignments
+  there. Confirmation locks ordinary edits, reassignment, deletion and direct
+  link changes. Comments stay open.
 - Call the confirmation tool only after the requester explicitly approves the
   completed brief in a later message. A message supplying or changing any brief
   field requires another review and approval. After approval, re-read `get_task`
