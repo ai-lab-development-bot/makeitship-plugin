@@ -12,7 +12,7 @@ description: >
 
 Without the makeitship MCP server connected this skill does nothing: say so and point the person at the Connect agent page of their Makeitship dashboard.
 
-Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__list_task_statuses`, `…__list_tasks`, `…__get_task`, `…__add_task_comment`, `…__update_task`, `…__delete_task`, `…__add_task_relation`, `…__remove_task_relation`, `…__add_task_resource`, `…__remove_task_resource`, `…__approve_expert_estimate`, `…__cancel_expert_handover`.
+Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__list_task_statuses`, `…__list_tasks`, `…__get_task`, `…__add_task_comment`, `…__update_task`, `…__delete_task`, `…__add_task_relation`, `…__remove_task_relation`, `…__add_task_resource`, `…__remove_task_resource`, `…__move_expert_task_status`, `…__approve_expert_estimate`, `…__cancel_expert_handover`.
 
 ## A task is its number
 
@@ -24,7 +24,9 @@ Call `list_task_statuses` first, once per conversation. It answers the board's c
 
 ## What is open
 
-`list_tasks` returns one status at a time, in the board's manual order unless you ask for another (`order`: `position`, `created_desc`, `created_asc`, `priority`). "What is open" is every status that is not final: call `list_tasks` once per non-final status, in board order. Finished work is the final statuses; list those only when the person asks. If the person names a status, list that one only. Summarise as one line per task — `#12 Title`, status name, created date, whose it is (the person's name from `list_workspace_people`, or "you" when `assigned_to_you` is true), and "with a Makeitship expert" when its `assignee` is `expert`. "What is on my plate" is `list_tasks` with `assigned_to_me: true`; "what is Olena working on" is `assignee_user_id` with her id from `list_workspace_people`; "per person" is every task listed once, grouped by `assignee_user_id`. "What did I hand to the experts" is `list_tasks` with `assignee: "expert"`, once per status. Do not paste descriptions.
+For member connections, `list_tasks` returns one status at a time, in the board's manual order unless you ask for another (`order`: `position`, `created_desc`, `created_asc`, `priority`). "What is open" is every status that is not final: call `list_tasks` once per non-final status, in board order. Finished work is the final statuses; list those only when the person asks. If the person names a status, list that one only. Summarise as one line per task — `#12 Title`, status name, created date, whose it is (the person's name from `list_workspace_people`, or "you" when `assigned_to_you` is true), and "with a Makeitship expert" when its `assignee` is `expert`. "What is on my plate" is `list_tasks` with `assigned_to_me: true`; "what is Olena working on" is `assignee_user_id` with her id from `list_workspace_people`; "per person" is every task listed once, grouped by `assignee_user_id`. "What did I hand to the experts" is `list_tasks` with `assignee: "expert"`, once per status. Do not paste descriptions.
+
+For an Expert workspace connection, list each relevant status in board order and use the assignment filter for the Engineer’s own work. Continue with the returned cursor and the same filters when the request needs the remaining matches. Summarize each task by number, title, status, and whether it is assigned to the Engineer.
 
 ## What a task says
 
@@ -39,6 +41,18 @@ read `get_task` and check for a confirmed `handover`. To change a relationship,
 check both tasks. A confirmed handover locks these actions. Explain that the
 person can request changes for separate review in the task discussion. When they
 ask you to share a link or request in that discussion, use `add_task_comment`.
+
+### Move an Expert assignment
+
+1. On the Expert workspace connection, read the original task and verify that its link matches the workspace and task the Engineer named. Check that it is still assigned to the Engineer. Read the available statuses and match the requested destination to its name. Ask when more than one destination fits.
+2. Use `move_expert_task_status` for the requested move, using the status just read from the task. When the destination is reserved for the customer, explain who controls it and link to the original task.
+3. Report the saved status and link. If the response is lost, read the same task again. Report the destination if it is already set. Retry once with the original inputs if the assignment and original status still match. If the server refuses the move or the task changed, report the current state before moving it again.
+
+### Post an Expert comment
+
+1. Read the task in the workspace named by the person and check that it is still assigned to this Engineer. Use the same workspace link on the write. If the workspace is unclear, ask before posting.
+2. Use the exact text the Engineer asked you to post, or show the draft and wait for their instruction to post it. Send ordinary discussion through `add_task_comment` with one intent UUID for this message. Keep the same text and intent if you need to retry.
+3. Confirm the saved comment and link to the original task. If the response is uncertain, retry once with the same intent and text. On a definite assignment or workspace refusal, relay it and stop. A comment leaves estimate and handover decisions to their respective tools.
 
 ### Approve an estimate or cancel the handover
 
@@ -71,11 +85,11 @@ Link only what the person said or what you did for that task; do not infer relat
 
 ## Commenting and moving
 
-When the person answers a question or adds information for the discussion, call `add_task_comment` with the task's `number` and their words as Markdown. Confirm it was posted. During handover intake, keep answers with the draft brief. Post a separate comment or link from the intake only when the person asked to share it on the task.
+On an Expert workspace connection, follow [Post an Expert comment](#post-an-expert-comment). On a workspace member connection, when the person adds to a task's discussion, call `add_task_comment` with the task's `number` and their words as Markdown. Confirm it was posted. During handover intake, keep answers with the draft brief. Post a separate comment or link from the intake only when the person asked to share it on the task.
 
 Use `expert-delegate` when the person asks to hand a task to the Makeitship team. To bring an existing Expert assignment with no confirmed handover back, use `update_task` with `assignee: "person"` on the person's explicit request. It returns to the person it was with.
 
-Give a task to a teammate only on the person's explicit word ("give #12 to Olena"): find them in `list_workspace_people` by name; when the name fits more than one person, or nobody, ask which one, naming each with their email; then `update_task` with `assignee: "person"` and their `assignee_user_id`, and confirm it in one line. Never reassign a task on your own initiative. Move a task when the person says to (`update_task` with the `number` and `status` = the slug of the column they name), and move the tasks you work on yourself, as the work goes, the way `work-on-task` says: into work when you start, to review or done by the outcome. Do not ask before a move that is part of the work. A move answers `insight_open` when points of the task's insight still have no report: close them (`work-with-insights`). If a status slug is refused as unknown, call `list_task_statuses` again — the workspace changed it — and ask which column the person means.
+Give a task to a teammate only on the person's explicit word ("give #12 to Olena"): find them in `list_workspace_people` by name; when the name fits more than one person, or nobody, ask which one, naming each with their email; then `update_task` with `assignee: "person"` and their `assignee_user_id`, and confirm it in one line. Never reassign a task on your own initiative. On an Expert workspace connection follow [Move an Expert assignment](#move-an-expert-assignment). On a member connection, move a task when the person says to (`update_task` with the `number` and `status` = the slug of the column they name), and move the tasks you work on yourself, as the work goes, the way `work-on-task` says: into work when you start, to review or done by the outcome. Do not ask before a move that is part of the work. A move answers `insight_open` when points of the task's insight still have no report: close them (`work-with-insights`). If a status slug is refused as unknown, call `list_task_statuses` again — the workspace changed it — and ask which column the person means.
 
 ## Deleting
 
