@@ -111,7 +111,8 @@ can confirm now and share them later. Linked work follows its own access rules.
   confirm another attempt. If they correct the brief, get approval of the revision.
 - If the confirmation response is lost or uncertain, call `get_task` for the
   same workspace and task. If `handover.confirmation_id` matches the UUID you
-  sent, the handover is saved. If a different ID is saved, report that handover.
+  sent, the handover is saved. If that ID appears in cancelled handover history, report
+  the cancellation and stop. If a different ID is saved, report that handover.
   If the read succeeds and `handover` is null, retry with the same UUID and brief.
   If that retry is refused, relay its reason as written. If the original attempt
   remains unresolved, keep the UUID and brief and report the original confirmation
