@@ -2,21 +2,24 @@
 name: track-tasks
 description: >
   Read the Makeitship board — what is open, what a task says, what it is linked to, the
-  replies on it — and comment, move, link or attach to a task; when the person asks "what
-  is on the board", "what is still open", "any news from Makeitship", "what did the team
-  say", "move this to done", "this is part of #12", "attach the PR to the task", or wants
-  to answer a reply, approve an Expert estimate, or cancel an Expert handover.
+  replies on it — and comment, move, link, attach to, archive, restore or delete a task; when
+  the person asks "what is on the board", "what is still open", "any news from Makeitship",
+  "what did the team say", "move this to done", "this is part of #12", "attach the PR to the
+  task", "archive this", "clean up Done", "remove these tasks", "delete this task", "bring
+  that task back", or wants to answer a reply, approve an Expert estimate, or cancel an
+  Expert handover. Removing a task means archiving it; deleting is permanent and comes with
+  a warning.
 ---
 
 # Track the tasks on the Makeitship board
 
 Without the makeitship MCP server connected this skill does nothing: say so and point the person at the Connect agent page of their Makeitship dashboard.
 
-Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__list_task_statuses`, `…__list_tasks`, `…__get_task`, `…__add_task_comment`, `…__update_task`, `…__delete_task`, `…__add_task_relation`, `…__remove_task_relation`, `…__add_task_resource`, `…__remove_task_resource`, `…__move_expert_task_status`, `…__approve_expert_estimate`, `…__cancel_expert_handover`.
+Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__list_task_statuses`, `…__list_tasks`, `…__get_task`, `…__add_task_comment`, `…__update_task`, `…__archive_task`, `…__restore_task`, `…__delete_task`, `…__add_task_relation`, `…__remove_task_relation`, `…__add_task_resource`, `…__remove_task_resource`, `…__move_expert_task_status`, `…__approve_expert_estimate`, `…__cancel_expert_handover`.
 
 ## A task is its number
 
-Every task has a `number`, shown as `#12` on the board, and that is how a task is named — to the person and to the tools. `get_task`, `update_task`, `add_task_comment` and `delete_task` take `number`. "Task 12", "#12", "the twelfth one" is `get_task` with `number: 12`. "The task about the DNS" is `list_tasks` with `search` (it matches the title and the description; `12` or `#12` also matches the number), then the one whose title or description fits — ask when two could. Say a task back as `#12` followed by its title; never by any other identifier. When an answer carries the task's `url`, make that name the link — `[#12 Title](url)` opens the task on the board — wherever one task is the subject; a list stays plain lines.
+Every task has a `number`, shown as `#12` on the board, and that is how a task is named — to the person and to the tools. `get_task`, `update_task`, `add_task_comment`, `archive_task`, `restore_task` and `delete_task` take `number`. "Task 12", "#12", "the twelfth one" is `get_task` with `number: 12`. "The task about the DNS" is `list_tasks` with `search` (it matches the title and the description; `12` or `#12` also matches the number), then the one whose title or description fits — ask when two could. Say a task back as `#12` followed by its title; never by any other identifier. When an answer carries the task's `url`, make that name the link — `[#12 Title](url)` opens the task on the board — wherever one task is the subject; a list stays plain lines.
 
 ## The statuses are the workspace's own
 
@@ -93,4 +96,13 @@ Give a task to a teammate only on the person's explicit word ("give #12 to Olena
 
 ## Deleting
 
-Only on an explicit "delete this task": name the task back to the person as `#12 Title` and ask them to confirm, then call `delete_task` with its `number`. Deletion is permanent.
+## Taking a task off the board
+
+Archiving is how a task leaves the board. An archived task is off the board and the list and loses nothing: its comments, its links to other tasks and its place in releases stay, and it can be restored. Deleting is permanent and takes the task out of the project's history and out of every task and release linked to it.
+
+- **"Remove", "clean up", "get rid of", "I don't want to see these"**, for one task or for many (a whole status such as Done): archive. Name what you will archive back to the person first when it is more than one task ("the 14 tasks in Done"), then archive them one by one and say what you did.
+- **"Delete"**, said in so many words: say once, plainly, what deleting loses (the task leaves the project's history and everything linked to it, and cannot be brought back) and offer the archive instead. Tasks that record work that was done are history: recommend the archive.
+- **Deleting is not forbidden.** When the conversation shows the tasks have no further meaning (a duplicate, a mistake, a test, something created by accident), or the person still wants them deleted after hearing what it loses, delete them: archive the task, name it back as `#12 Title`, say that the deletion is permanent, and delete it on their yes. Only an archived task can be deleted.
+- **Bringing a task back**: restore it. It returns to the column of the status it has, at the end. A plan's task limit can refuse a restore; repeat the tool's message.
+
+An archived task cannot be edited or commented on: restore it first, and say so when the person asks for a change to one. `list_tasks` with `archived: true` lists the archived tasks, newest first, each with who archived it and when; `get_task` still reads an archived task in full.

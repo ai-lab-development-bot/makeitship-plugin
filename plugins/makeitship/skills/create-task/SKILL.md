@@ -424,6 +424,11 @@ comment are removed with it.
 
 ## Step 5 — Create it
 
+**Look for the task that already exists, in the archive too.** Before you create, search the board and the archive for a task about the same thing: `list_tasks` with `search`, once as it is and once with `archived: true`. What you find is context, never a refusal, and whether it is the same task is your judgement: a task can look like a repeat and carry another intent.
+
+- An active task that already covers it: say so, name it as `#12 Title`, and ask whether to add to that one instead.
+- An archived task that looks the same: somebody put it aside. Say so in one line, with who archived it and when, and say why you think this request is the same thing or a different one. Create the new task when the intent differs or the person wants it; offer to restore the archived one when it is the same work wanted again.
+
 If the new task grows out of an existing one, read the earlier task before
 creating the new one. When it has a confirmed handover, put its task link in the
 new description. For an editable earlier task, add the agreed relation after
