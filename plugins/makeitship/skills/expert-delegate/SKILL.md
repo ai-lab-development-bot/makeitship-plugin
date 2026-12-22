@@ -20,7 +20,8 @@ in their dashboard and stop.
 
 - If the task exists, find it by number or title using `track-tasks`. Check the
   workspace in its link. If the workspace is unclear, ask. If the connection is
-  for another workspace, ask the person to switch.
+  for another workspace, ask the person to switch. If you only have a search
+  result, read the original task with `get_task`.
 - If the person accepted the result and only wants it live, direct them to
   **Publish** and stop. If they want new work on a completed task, prepare a
   follow-up. If the original is locked, cite its link in the follow-up description.
@@ -35,6 +36,22 @@ in their dashboard and stop.
   `create_task` tool. Follow that skill to clarify, draft and save the task with a
   workspace assignee. Finish agreed links, then resume the handover with the
   new task number returned by the tool.
+- Use the first `get_task` result for the original task to check funding before
+  asking any handover questions. After saving a new task, call `get_task` on its
+  returned number first.
+
+### Check funding before continuing
+
+- For `expert_handover_funding: subscription_required`, say that an active paid Expert
+  subscription is required. Link the original task and tell the person the workspace
+  owner can select **Expert** there and choose a package. Pause here before asking
+  about prior work, a deadline, or confirmation.
+- For `expert_handover_funding: unavailable`, say you could not verify Expert funding.
+  Link the task and pause until the funding check succeeds. If a brief already
+  exists in the conversation, retain it there. Do not say a draft was saved.
+- For `active` or `not_required`, continue. On an older server without
+  `expert_handover_funding`, apply the subscription-required step if
+  `expert_funding.subscription_active` is explicitly `false`.
 
 ## 2. Prepare the handover
 
@@ -82,9 +99,8 @@ can confirm now and share them later. Linked work follows its own access rules.
 
 ## 4. Review and confirm
 
-- When the task shows that the workspace has no active Expert subscription, tell the
-  person that the workspace owner can choose a package by selecting Expert on the original task
-  in the dashboard. Link the task and wait for an active subscription before asking for handover confirmation.
+- Before requesting approval, apply the funding check again. Re-read the original
+  task if intake continued in a later turn than the last read.
 - Finish intake first. Treat an answer such as “Continue the existing work” as
   the approach selection. Then show the completed brief and ask for explicit
   approval in a separate turn. In every approval request, show the workspace,
@@ -103,8 +119,8 @@ can confirm now and share them later. Linked work follows its own access rules.
   field requires another review and approval. After approval, re-read `get_task`
   on the same connection.
   Check that the workspace and task link match and the task can still be handed
-  over. Generate one confirmation UUID and call `confirm_expert_handover` with
-  the task number, UUID and approved brief. Supply optional directions as
+  over. Apply the funding check again. Generate one confirmation UUID and call
+  `confirm_expert_handover` with the task number, UUID and approved brief. Supply optional directions as
   `outcome_md` when given, and omit the field otherwise. When a deadline and
   the requester’s time zone are known, include `deadline_time_zone` in the brief.
 - If the person changes the brief, show it again and wait for approval. If they
@@ -113,9 +129,13 @@ can confirm now and share them later. Linked work follows its own access rules.
 ## 5. Handle the result
 
 - If the first `confirm_expert_handover` call definitively refuses, tell the
-  person the reason and keep the draft. If the pilot is temporarily unavailable,
-  relay the server's message as written and wait for the person to explicitly
-  confirm another attempt. If they correct the brief, get approval of the revision.
+  person the reason and keep the draft. If the refusal says an active paid Expert
+  subscription is required, relay that reason and use the subscription-required
+  step above. If the tool gives only a generic refusal, re-read the original task
+  and report any funding blocker shown by the new read. If the pilot is temporarily
+  unavailable, relay the server's message as written and wait for the person to
+  explicitly confirm another attempt. If they correct the brief, get approval of
+  the revision.
 - If the confirmation response is lost or uncertain, call `get_task` for the
   same workspace and task. If `handover.confirmation_id` matches the UUID you
   sent, the handover is saved. If that ID appears in cancelled handover history, report
