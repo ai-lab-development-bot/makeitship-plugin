@@ -82,6 +82,9 @@ can confirm now and share them later. Linked work follows its own access rules.
 
 ## 4. Review and confirm
 
+- When the task shows that the workspace has no active Expert subscription, tell the
+  person that the workspace owner can choose a package by selecting Expert on the original task
+  in the dashboard. Link the task and wait for an active subscription before asking for handover confirmation.
 - Finish intake first. Treat an answer such as “Continue the existing work” as
   the approach selection. Then show the completed brief and ask for explicit
   approval in a separate turn. In every approval request, show the workspace,
