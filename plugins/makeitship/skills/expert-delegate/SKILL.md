@@ -47,7 +47,8 @@ in their dashboard and stop.
   owner can select **Expert** there and choose a package. Pause here before asking
   about prior work, a deadline, or confirmation.
 - For `expert_handover_funding: unavailable`, say you could not verify Expert funding.
-  Keep the draft, link the task, and pause until the funding check succeeds.
+  Link the task and pause until the funding check succeeds. If a brief already
+  exists in the conversation, retain it there. Do not say a draft was saved.
 - For `active` or `not_required`, continue. On an older server without
   `expert_handover_funding`, apply the subscription-required step if
   `expert_funding.subscription_active` is explicitly `false`.
