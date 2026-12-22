@@ -5,7 +5,7 @@ description: >
   replies on it — and comment, move, link or attach to a task; when the person asks "what
   is on the board", "what is still open", "any news from Makeitship", "what did the team
   say", "move this to done", "this is part of #12", "attach the PR to the task", or wants
-  to answer a reply, approve an Expert estimate, or cancel an Expert handover.
+  to answer a reply, approve an Expert estimate, cancel a handover, or review an Expert delivery.
 ---
 
 # Track the tasks on the Makeitship board
@@ -90,6 +90,12 @@ On an Expert workspace connection, follow [Post an Expert comment](#post-an-expe
 Use `expert-delegate` when the person asks to hand a task to the Makeitship team. To bring an existing Expert assignment with no confirmed handover back, use `update_task` with `assignee: "person"` on the person's explicit request. It returns to the person it was with.
 
 Give a task to a teammate only on the person's explicit word ("give #12 to Olena"): find them in `list_workspace_people` by name; when the name fits more than one person, or nobody, ask which one, naming each with their email; then `update_task` with `assignee: "person"` and their `assignee_user_id`, and confirm it in one line. Never reassign a task on your own initiative. On an Expert workspace connection follow [Move an Expert assignment](#move-an-expert-assignment). On a member connection, move a task when the person says to (`update_task` with the `number` and `status` = the slug of the column they name), and move the tasks you work on yourself, as the work goes, the way `work-on-task` says: into work when you start, to review or done by the outcome. Do not ask before a move that is part of the work. A move answers `insight_open` when points of the task's insight still have no report: close them (`work-with-insights`). If a status slug is refused as unknown, call `list_task_statuses` again — the workspace changed it — and ask which column the person means.
+
+## Review an Expert delivery
+
+1. Use the member connection for the workspace the person named. Read the original task and show the exact, current delivery and its task link. Include its agreed scope, result links, and attribution. An ordinary comment on a delivery stays a comment.
+2. Show the requested decision on that version. For corrections, show the exact correction text and use it for changes within the agreed scope. For acceptance, say that acceptance records sign-off and the client controls publishing. Wait for explicit approval of the exact action.
+3. Re-read the original task to check that the reviewed version is current and still awaits review. Call `mcp__plugin_makeitship_makeitship__decide_expert_delivery` once with an intent for the approved action. Report the saved receipt and link the task. If the reply is uncertain, re-read that version and recover the saved decision, or retry the exact action with the same intent if that version still awaits review. If a different version or decision appears, tell the person what the task shows.
 
 ## Deleting
 
