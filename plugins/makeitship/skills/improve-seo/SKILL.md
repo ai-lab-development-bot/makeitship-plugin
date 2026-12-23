@@ -6,8 +6,8 @@ description: >
   numbers before the change and a date to measure again, so every change is checked later. Use when
   the person asks how the site does in Google, wants more visitors from search, asks why search
   traffic dropped or rose, asks why a page is not in Google, mentions SEO, rankings, positions,
-  impressions or Search Console, AI Overviews, AI Mode, GEO, or whether AI assistants cite or
-  recommend the site; when you pick up a "Check the SEO effect" task; before you change
+  impressions or Search Console, AI Overviews, AI Mode, GEO, keyword research, new keywords or
+  what a competitor ranks for; when you pick up a "Check the SEO effect" task; before you change
   the address, title, headings or main text of a public page in any task; and after such a change
   goes live. Also when the person asks to see, correct or delete an SEO report.
 ---
@@ -16,9 +16,11 @@ description: >
 
 Without the makeitship MCP server connected this skill does nothing: say so and point the person at the Connect agent page of their Makeitship dashboard.
 
-Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_search_console_connection`, `…__query_search_performance`, `…__find_search_opportunities`, `…__inspect_url_index_status`, `…__list_search_console_sitemaps`, and the SEO reports: `…__list_seo_reports`, `…__get_seo_report`, `…__create_seo_report`, `…__add_seo_report_entry`, `…__update_seo_report_entry`, `…__delete_seo_report`. Tasks go on the board through `create-task`; the work on them is `work-on-task`.
+Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_search_console_connection`, `…__query_search_performance`, `…__find_search_opportunities`, `…__inspect_url_index_status`, `…__list_search_console_sitemaps`, and the SEO reports: `…__list_seo_reports`, `…__get_seo_report`, `…__create_seo_report`, `…__add_seo_report_entry`, `…__update_seo_report_entry`, `…__delete_seo_report`. Where the workspace has search data, also `…__get_keyword_ideas`, `…__compare_with_competitor` and `…__get_search_data_settings`. Tasks go on the board through `create-task`; the work on them is `work-on-task`.
 
-**Search Console belongs to a paid plan.** A tool that answers with the plan's note is not an error: say in one line what the note says, and carry on without Search Console data. Reports written earlier stay readable and deletable on any plan.
+Search data has its own skills for its own questions: where the site stands search by search and in AI assistants' answers is `search-visibility`; who links to the site and mentions the brand is `links-and-mentions`; the Google Business profile is `local-presence`; a crawl for broken pages and links is `site-check`.
+
+**Search Console belongs to a paid plan.** A tool that answers with the plan's note is not an error: say in one line what the note says, and carry on without Search Console data. Reports written earlier stay readable and deletable on any plan. Search data belongs to a paid plan too and has a monthly allowance: its note, or the answer that the allowance is used up until a date, is final — say it in one line and carry on with Search Console alone. Its tools give no amounts and you state none.
 
 ## Who you are working for
 
@@ -65,6 +67,20 @@ The milestone is one concrete number from the tool answers: "from 225 impression
 - **Before explaining a change in traffic, read what changed on the site**: the tasks finished around that date (`list_tasks`, done ones) and the reports' entries. Our releases are the change log.
 - **Then read what changed at Google.** Google publishes every ranking update — core, spam, reviews and the rest — with its start and end, publicly: the history is https://status.search.google.com/incidents.json (the entries whose `service_name` is `Ranking`; its page is https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Its times are US Pacific, like Search Console's days. An update whose rollout covers the date of the change is a likely cause: name it with its dates. When nothing on our side and no update matches, a season or a change in demand is a possibility only. When the history cannot be read, say so.
 
+## Search Console first, search data second
+
+Search Console is Google's own record of this site: what people saw and clicked. Search data shows what Search Console cannot: what people search for that the site is not shown for, and who stands above it. Use them in that order, every time.
+
+1. **Read Search Console first**: what works and what does not (sections 2 to 4).
+2. **Take to search data only what Search Console shows is not working.** A page with impressions around position 15: who stands above it for that search, and with what page. A page or a topic with no impressions: is it searched at all, and in which words (`get_keyword_ideas`).
+3. **Check every idea from search data against Search Console before it becomes a task.** A search the site already has impressions for has a page: that page is strengthened. A new page for it would compete with the one that ranks.
+4. **When the two disagree, say why, and keep both.** Search Console's position is Google's average over every impression of the window; search data's is one reading, from one place, at one moment. Neither is wrong. Decide with Search Console.
+5. **Measure the effect with Search Console only** (sections 5 and 6). Search data's numbers — monthly searches, a competitor's visits — are a provider's estimates: say "about", put them in an entry's text, never in a baseline.
+
+The order holds when the person says the keyword tool is enough: reading Search Console uses nothing of the allowance, and skipping it is how a second page for an already-ranking search gets made. Say in one line that you are checking against it, and why.
+
+Without search data, the skill works as before, on Search Console alone. A question about one competitor is `references/competitor-brief.md`.
+
 ## 4. Find what to change
 
 Pick the situations that fit the question; each ends in proposed tasks, never in a note alone. A recipe that finds nothing is an answer: say so with its threshold, and propose no task the data does not support. A fall or rise that section 3 reads as noise ends there: say so, and dig no deeper.
@@ -74,6 +90,8 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 | More visitors from search, in general | `find_search_opportunities`: `striking_distance` and `low_ctr`, then the top pages | Strengthen the page that ranks for the query; rewrite a title and description for the query |
 | A page or section not in Google | In this order: the page still opens at its live address (not gone, not redirected elsewhere); it is in the sitemap (`list_search_console_sitemaps`); what Google says about it (`inspect_url_index_status`: indexed or not and why, a noindex, robots.txt, a canonical pointing at another page — a quota: a handful of pages, not the whole site); other pages link to it | Fix what the first failing check names: bring the page back or redirect its address, add it to the sitemap, remove the noindex, fix the canonical, link to it |
 | Traffic fell or rose | `query_search_performance` by date to find the day; our tasks and Google's updates around it (section 3); `find_search_opportunities` `movers`; then by page and by device; check that the pages that lost most still open, and inspect them | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
+| New searches to be found for, or a topic with no impressions | The site's own searches first; then `get_keyword_ideas` for the topic in the market's language, each idea checked against Search Console (above). Keep the ideas the site can answer and whose first page is within reach | A page for a group of searches no page answers; a section or a heading on the page that already ranks |
+| A competitor is found where the site is not | `references/competitor-brief.md` | A page for a gap worth one; a stronger page where the site already ranks low |
 | Two pages compete for one query | `find_search_opportunities` `cannibalization` | Merge the pages, or give each its own intent and link them |
 | A move to new addresses or a redesign | Before: a report with the baseline of the pages that move. After: the same pages, inspected and measured | Redirects for every old address, the sitemap, internal links |
 | Long questions: Google shows the page for a question it does not answer | `query_search_performance` by query and page over the longest window (480 days), filtered with `includingRegex` to searches of eight words or more — `^(?:\S+\s+){7,}\S+$`; `{5,}` (six) for a starting site, `{9,}` (ten) for an established one — or starting with a question word (the pattern under this table), sorted by impressions. A miss: many impressions — about 100 or more, 50 on a starting site — and a CTR under 1%. Positions 8–15 first. Say the list is partial: Google hides rare searches, and long ones are often rare | Per page, the questions it should answer: each as a heading, answered in its first two sentences, the facts stated plainly. Similar questions grouped into one heading |
@@ -93,7 +111,7 @@ The question-word pattern for long questions, in the site's language (these are 
 
 **What other sites say about the brand** (Reddit threads, reviews, YouTube, articles) correlates with being named in AI answers more than links do. The agent cannot earn it: propose it as a task for the person, and only genuine — taking part where their customers already ask, a profile on the review sites of their field, a demo worth showing. Never bought mentions, fake reviews or posts written as a customer.
 
-**What the tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, links to the site, manual actions, security issues, crawl stats, anything older than about 16 months, the latest day or two (not final yet), and AI Overviews apart from AI Mode. When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`. **ChatGPT, Perplexity, Claude, Copilot and Gemini are not in Search Console**: say so, and point to where their traffic or citations can be seen — the AI Assistant channel in Google Analytics, AI Performance in Bing Webmaster Tools (Copilot). Never state or estimate a number for them.
+**What Search Console's tools cannot show**: Google's Page indexing report as a whole, Core Web Vitals, manual actions, security issues, crawl stats, anything older than about 16 months, the latest day or two (not final yet), and AI Overviews apart from AI Mode. When the question needs one of them, say so and give the person the place to look in Search Console itself; a page-speed question goes to `page-speed-audit`. Links to the site are `links-and-mentions`' question where the workspace has search data; without it, say the tools cannot show them. **ChatGPT, Perplexity, Claude, Copilot and Gemini are not in Search Console.** Whether they cite or name the site is `search-visibility`'s check, where the workspace has search data. Their traffic is seen in the AI Assistant channel in Google Analytics and in AI Performance in Bing Webmaster Tools (Copilot). Never state or estimate a number for them that a tool answer did not give.
 
 **Requesting indexing** after a page changed is the person's button in Search Console (URL Inspection → Request indexing); the connection only reads. Mention it in the task when a change should be seen soon.
 
@@ -129,6 +147,7 @@ The platform creates it on a report's revisit date. Take it with `work-on-task`,
 This is `work-on-task`'s step for a task that changes the address, the title, the headings or the main text of a page people can reach from search.
 
 - **Before the change**: when Search Console is connected, read the page's queries over the last 28 days (`query_search_performance`, by query, filtered to the page). Keep the words and topics that bring visitors; a new address keeps the old one working with a permanent redirect. Not connected: carry on, and say at hand-over that the effect cannot be measured.
+- **When the task rewrites the page's main text or adds a page**, and the workspace has search data: read the keyword ideas for the page's topic (`get_keyword_ideas`, one read) and use the words people search, where they are true of the page. Skip it for a small edit.
 - **When the task is finished** (merged, ready to publish), for a page that already has search traffic — about 30 clicks or more over the 28 days; below that a re-check could tell nothing — or any page the person asked about: add an entry to the page's report — or create one — saying what changed and in which task, with the baseline of the 28 days before and a revisit date five weeks from today. When you see the change go live later, add its live date to the report; otherwise the re-check finds it (section 6). A page without search traffic gets no report on your initiative.
 
 ## Corrections and deletes
@@ -151,9 +170,12 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "It is under a fifth, so it is noise" | On a site with real numbers, a step on one date that holds is a change. Date it and look for its cause. |
 | "The task is about copy, not SEO" | Changing a public page's text is a search change. Look at its queries first. |
 | "They asked to delete it, so I delete it" | Say what the delete loses (a planned re-check, an open task) first, when it loses something. |
-| "No data on links or Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
+| "No data on Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
+| "The competitor is found for it and we are not: a new page" | Search Console first. A search the site already has impressions for has a page: strengthen it. |
+| "Search data says position 22, Search Console 14; I'll take the average" | Different measures. Say why they differ, decide and measure with Search Console. |
+| "2,400 searches a month goes into the baseline" | A provider's estimate. It goes into the entry's text as "about"; the baseline is Search Console's. |
 | "AI Mode impressions plus the overall ones make the total" | The AI numbers are already inside the overall ones. Report them side by side, never added. |
-| "They asked how ChatGPT sees the site; I'll estimate from Google" | Search Console has no ChatGPT, Perplexity, Claude or Copilot. Say so and where to look. |
+| "They asked how ChatGPT sees the site; I'll estimate from Google" | Search Console has no ChatGPT, Perplexity, Claude or Copilot. With search data it is `search-visibility`'s check; without, say so and where to look. |
 | "Adding an llms.txt and schema will get us into AI answers" | No effect on AI answers has been found. Plan what has evidence: the answer near the top, plain facts, access for the crawlers. |
 | "They asked for an llms.txt; I'll talk them out of it" | No proven effect is not harm. Say what is known, and make it if they want it, as a low-priority task with no promised result. |
 | "AI ignores schema, so skip it" | Schema earns rich results in Google Search. Propose it where it fits, as a Search task. |
