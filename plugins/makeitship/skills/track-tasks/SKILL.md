@@ -100,6 +100,8 @@ Give a task to a teammate only on the person's explicit word ("give #12 to Olena
 2. Show the requested decision on that version. For corrections, show the exact correction text and use it for changes within the agreed scope. For acceptance, say that acceptance records sign-off and the client controls publishing. Wait for explicit approval of the exact action.
 3. Re-read the original task to check that the reviewed version is current and still awaits review. Call `mcp__plugin_makeitship_makeitship__decide_expert_delivery` once with an intent for the approved action. Report the saved receipt and link the task. If the reply is uncertain, re-read that version and recover the saved decision, or retry the exact action with the same intent if that version still awaits review. If a different version or decision appears, tell the person what the task shows.
 
+After acceptance, leave the task in its current column until the person gives a separate instruction. If they ask to move that handover to Ready to publish or Done, read the original task and confirm the latest delivery was accepted, then use `mcp__plugin_makeitship_makeitship__update_task` with its number and the requested status only. Link the task and report the saved column. If they ask to publish, use `release`.
+
 ## Taking a task off the board
 
 Archiving is how a task leaves the board. An archived task is off the board and the list and loses nothing: its comments, its links to other tasks and its place in releases stay, and it can be restored. Deleting is permanent and takes the task out of the project's history and out of every task and release linked to it.
