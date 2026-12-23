@@ -69,7 +69,7 @@ Read the report's previous entry (`get_seo_report`) for the "Previous" column. T
 **Tasks:** <#12, #13, or "none">
 ```
 
-A figure that was not read this time is "—", never carried over from the previous entry. The first entry has "—" in "Previous". The table holds the tool's figures; what an opened page showed differently goes into "What stands out".
+A figure that was not read this time is "—", never carried over from the previous entry. The first entry has "—" in "Previous". The table holds the tool's figures; what an opened page showed differently goes into "What stands out". One exception: the two mention figures count only pages that are about the brand. A page where the same word is another company, a product of another kind or a seller's name on a marketplace is a namesake: leave it out of both figures, and say in "What stands out" how many were left out and what they were.
 
 Write the entry as soon as the check is read, before you wait for an answer about tasks: its last line is `**Tasks:** none`. When the person takes tasks afterwards, put their numbers into that same entry (`update_seo_report_entry`); nothing else in it changes.
 
