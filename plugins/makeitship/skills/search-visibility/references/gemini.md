@@ -6,4 +6,4 @@
 
 **What moves between checks.** Wording and sources change from ask to ask. Read the count over the list and the direction over two checks, not one answer.
 
-**It is slow.** An answer can take a minute or more, so a long list may come back in part: ask again with the items the answer names.
+**It is read in the background.** An answer can take a minute or more, so the first call may say questions are still being read: ask again with the `ref` it gives, as the skill says.
