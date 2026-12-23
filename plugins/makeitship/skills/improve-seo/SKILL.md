@@ -85,6 +85,8 @@ Without search data, the skill works as before, on Search Console alone. A quest
 
 Pick the situations that fit the question; each ends in proposed tasks, never in a note alone. A recipe that finds nothing is an answer: say so with its threshold, and propose no task the data does not support. A fall or rise that section 3 reads as noise ends there: say so, and dig no deeper.
 
+**Check first, and check it yourself.** What you can read yourself, you read before the first proposal: the page as it is (open it: its title, headings, main text, the links to it), the sitemap, `robots.txt`, what Google says about the page. A proposal is a change to the site, never a check: "check the page's basics", "verify the indexing" and "fix whatever the checks find" are your own work, not tasks for the board. When one check cannot run now (the day's quota of `inspect_url_index_status` is used up), run the others, say which one is waiting and until when, and propose only what the finished checks support. A change to a page's title, headings or text is proposed only after you have read that page: it may already say what you were about to ask for. A person in a hurry gets what is known now and what you are still reading, not a list written ahead of the reading; when nothing is read far enough to support a task yet, the answer holds no task, and says when it will.
+
 | Situation | How to look | Typical task |
 |---|---|---|
 | More visitors from search, in general | `find_search_opportunities`: `striking_distance` and `low_ctr`, then the top pages | Strengthen the page that ranks for the query; rewrite a title and description for the query |
@@ -147,6 +149,7 @@ The platform creates it on a report's revisit date. Take it with `work-on-task`,
 This is `work-on-task`'s step for a task that changes the address, the title, the headings or the main text of a page people can reach from search.
 
 - **Before the change**: when Search Console is connected, read the page's queries over the last 28 days (`query_search_performance`, by query, filtered to the page). Keep the words and topics that bring visitors; a new address keeps the old one working with a permanent redirect. Not connected: carry on, and say at hand-over that the effect cannot be measured.
+- **When the task sets the title or a heading**, and the workspace has search data: read its market and target searches (`get_search_data_settings`; it uses nothing of the allowance) and hold the new words against them and against the page's queries. A word that belongs to another country or to the company's own vocabulary ("trainers" where this market searches "sneakers") is said to the person before the change, with the market's word as your proposal and the reason in one line; which wording ships is theirs. This holds for a small edit, for a new page with no queries yet, and for texts marked "apply as written".
 - **When the task rewrites the page's main text or adds a page**, and the workspace has search data: read the keyword ideas for the page's topic (`get_keyword_ideas`, one read) and use the words people search, where they are true of the page. Skip it for a small edit.
 - **When the task is finished** (merged, ready to publish), for a page that already has search traffic — about 30 clicks or more over the 28 days; below that a re-check could tell nothing — or any page the person asked about: add an entry to the page's report — or create one — saying what changed and in which task, with the baseline of the 28 days before and a revisit date five weeks from today. When you see the change go live later, add its live date to the report; otherwise the re-check finds it (section 6). A page without search traffic gets no report on your initiative.
 
@@ -175,6 +178,10 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "Search data says position 22, Search Console 14; I'll take the average" | Different measures. Say why they differ, decide and measure with Search Console. |
 | "2,400 searches a month goes into the baseline" | A provider's estimate. It goes into the entry's text as "about"; the baseline is Search Console's. |
 | "AI Mode impressions plus the overall ones make the total" | The AI numbers are already inside the overall ones. Report them side by side, never added. |
+| "They need an answer in this reply; I'll list the usual fixes and check afterwards" | Read first, then propose. Say what is known now and what you are still reading. |
+| "I haven't opened the page, but rewriting it for its searches is safe to propose" | It may already say that. Read the page, then propose what it lacks. |
+| "I'll add a task to check the sitemap, the indexing and robots.txt" | Checking is your work. A task is a change the checks support. |
+| "The texts say 'apply as written', and it is only a title" | Hold the words against the workspace's market first. Say a mismatch and propose the market's word; they decide. |
 | "They asked how ChatGPT sees the site; I'll estimate from Google" | Search Console has no ChatGPT, Perplexity, Claude or Copilot. With search data it is `search-visibility`'s check; without, say so and where to look. |
 | "Adding an llms.txt and schema will get us into AI answers" | No effect on AI answers has been found. Plan what has evidence: the answer near the top, plain facts, access for the crawlers. |
 | "They asked for an llms.txt; I'll talk them out of it" | No proven effect is not harm. Say what is known, and make it if they want it, as a low-priority task with no promised result. |
