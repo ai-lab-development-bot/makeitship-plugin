@@ -47,6 +47,7 @@ One source per call. Run **every** source, each over its **whole** list, in this
 - **Claude uses the allowance faster than the other sources.** It is last in the order for that reason. Say so, without amounts, when the person asks what to trim.
 - **The AI sources are the person's choice.** Change the list only on their word; a source that is not in it is not checked and not reported.
 - **A long list may be read in part.** An AI engine can take a minute or more for a question. When the answer names items that were not reached, ask once more with exactly those items. What is still not reached is reported as **not read** — never as "not found" or "not cited" — with the offer to ask again later.
+- **Google's searches are read in the background.** When the answer says some are still being read and gives a `ref`, ask again with that `ref` and no `items`, each time with the newest `ref`, until none is left or fifteen minutes have passed since the first call. Asking with it uses nothing more of the allowance, so the "once more" above does not apply to it. Run the AI sources between the asks instead of waiting. A search still being read after the fifteen minutes is reported as **not read**, with the offer to ask again later.
 - **Tell the person before you start** that the full check takes several minutes.
 
 How to read each source's answer — what "found", "cited" and "named" mean there, and what moves from one check to the next — is in `references/`: `google.md`, `google-ai-mode.md`, `chatgpt.md`, `gemini.md`, `perplexity.md`, `claude.md`. Read the ones for the sources you ran before you explain a number.
@@ -98,6 +99,7 @@ Checks run when the person asks. Nothing here is scheduled.
 | "They have ten minutes; two questions per engine will do" | A sample cannot be compared. Run whole sources in the order of priority and name the ones left out. |
 | "The lists are empty; I'll save sensible ones and start" | Propose, and save on their yes. The lists describe their business. |
 | "Four questions were not reached, so the site is not cited there" | Not reached is not read. Ask once more with those items; report the rest as not read. |
+| "Google is still reading two searches after one more ask; I'll report them as not read" | Being read is not "not reached". Keep asking with the newest `ref` for fifteen minutes: it uses nothing more of the allowance. |
 | "I'll add a baseline and a re-check date like the other reports" | No baseline, no revisit date here. Task effects are measured in their own reports. |
 | "ChatGPT named a competitor once; we are losing" | One answer at one moment. Say what it showed and that answers vary; look at the next check. |
 | "Perplexity is in the list but slow; I'll drop it quietly" | The list is theirs. Run it, or say it was not run. |
