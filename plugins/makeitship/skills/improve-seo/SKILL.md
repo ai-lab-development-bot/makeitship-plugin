@@ -6,8 +6,8 @@ description: >
   numbers before the change and a date to measure again, so every change is checked later. Use when
   the person asks how the site does in Google, wants more visitors from search, asks why search
   traffic dropped or rose, asks why a page is not in Google, mentions SEO, rankings, positions,
-  impressions or Search Console, AI Overviews, AI Mode, GEO, keyword research, new keywords or
-  what a competitor ranks for; when you pick up a "Check the SEO effect" task; before you change
+  impressions or Search Console, AI Overviews, AI Mode, GEO, keyword research, new keywords, a
+  full SEO audit, or what competitors rank for and why they grow; when you pick up a "Check the SEO effect" task; before you change
   the address, title, headings or main text of a public page in any task; and after such a change
   goes live. Also when the person asks to see, correct or delete an SEO report.
 ---
@@ -18,7 +18,7 @@ Without the makeitship MCP server connected this skill does nothing: say so and 
 
 Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_search_console_connection`, `…__query_search_performance`, `…__find_search_opportunities`, `…__inspect_url_index_status`, `…__list_search_console_sitemaps`, and the SEO reports: `…__list_seo_reports`, `…__get_seo_report`, `…__create_seo_report`, `…__add_seo_report_entry`, `…__update_seo_report_entry`, `…__delete_seo_report`. Where the workspace has search data, also `…__get_keyword_ideas`, `…__compare_with_competitor` and `…__get_search_data_settings`. Tasks go on the board through `create-task`; the work on them is `work-on-task`.
 
-Search data has its own skills for its own questions: where the site stands search by search and in AI assistants' answers is `search-visibility`; who links to the site and mentions the brand is `links-and-mentions`; the Google Business profile is `local-presence`; a crawl for broken pages and links is `site-check`.
+Search data has its own skills for its own questions: where the site stands search by search and in AI assistants' answers is `search-visibility`; who links to the site and mentions the brand is `links-and-mentions`; the Google Business profile is `local-presence`; a crawl for broken pages and links is `site-check`. How fast a page loads is `page-speed-audit`.
 
 **Search Console belongs to a paid plan.** A tool that answers with the plan's note is not an error: say in one line what the note says, and carry on without Search Console data. Reports written earlier stay readable and deletable on any plan. Search data belongs to a paid plan too and has a monthly allowance: its note, or the answer that the allowance is used up until a date, is final — say it in one line and carry on with Search Console alone. Its tools give no amounts and you state none.
 
@@ -79,7 +79,45 @@ Search Console is Google's own record of this site: what people saw and clicked.
 
 The order holds when the person says the keyword tool is enough: reading Search Console uses nothing of the allowance, and skipping it is how a second page for an already-ranking search gets made. Say in one line that you are checking against it, and why.
 
-Without search data, the skill works as before, on Search Console alone. A question about one competitor is `references/competitor-brief.md`.
+Without search data, the skill works as before, on Search Console alone. Competitors are `references/competitor-brief.md`: what one competitor is found for that the site is not, and why a competitor wins.
+
+## A full audit
+
+When the person asks for a full SEO audit, for the whole picture, or for every analysis there is, the answer is every part below, in this order: the parts that cost nothing and say the most come first, so whatever stops the run later stops it after them.
+
+| # | Part | Done by | Kept in |
+|---|---|---|---|
+| 1 | How the site does in Google: its size and next goal, what could improve, whether its key pages are in Google, Google's AI answers | sections 1 to 4 of this skill | the audit's report |
+| 2 | What is broken on the site, and its thin pages | `site-check`: started now, collected at the end | one task with every finding |
+| 3 | Where the site stands search by search, in Google and in AI assistants | `search-visibility`: started now, collected at the end | its "Search visibility" report |
+| 4 | Competitors: what brings people to each, and why | `references/competitor-brief.md`, "Why a competitor wins" | the audit's report |
+| 5 | Who links to the site and mentions the brand | `links-and-mentions` | its "Links and mentions" report |
+| 6 | The Google Business profile | `local-presence`, only when the workspace has a profile saved or a physical place | its "Local presence" report |
+| 7 | How fast the pages load | `page-speed-audit`, its measuring only (section 1 there): the home page and the two or three pages with the most clicks, on a phone and on a desktop | the audit's report |
+
+**Part 7 measures and stops.** It reads what real visitors got and one test run per page, and says them in the person's words, as `page-speed-audit` does. It looks for no cause and changes nothing. When a page is slow for real visitors, or has no real-visitor numbers and tests slow, the audit proposes one task to make those pages faster; the work in it is `page-speed-audit`'s. It uses nothing of the allowance. Without the key `page-speed-audit` asks the person for, measure what it says can be measured without one, say the numbers are thin and that what real visitors got was not read, and put its one message about the key into "Checked and not checked"; the audit does not wait for the key.
+
+**Start at once.** The first message names the parts you are starting and that the whole run takes several minutes. That is all it says. Parts 2 and 3 run in the background: start them first, read Search Console while they run, and collect them at the end. The order of the table is the order of the reply and of what is finished first.
+
+**A part that cannot run is reported, not dropped.** The plan's note, the allowance used up until a date, an empty list, data that is unavailable, a check still being read when you stop: each is one line in "Checked and not checked", with its reason. When the allowance ends on the way, finish what needs none and report the rest as not checked.
+
+**The reply** is the short version, in this order:
+
+1. Where the site stands and its next goal with its number (section 2).
+2. Each part in two or three lines: what it found, with the address of its report.
+3. **Checked and not checked**: every part of the table, each as checked, or not checked with the reason. It is there every time, also when every part ran.
+4. The proposed tasks as a short list, the ones you recommend first, for their yes (section 5).
+
+**The audit is kept in the SEO report titled exactly `SEO audit`**, written every time, also when the person takes no task. Read `list_seo_reports` first: the report exists, add an entry; it does not, create it. The entry holds:
+
+- `## Audit of <date>` and the window;
+- a section per part: its findings, and the address of that part's own report in place of its figures;
+- the competitors, one block each, as the competitor brief gives them;
+- "Checked and not checked", as in the reply;
+- `**Tasks:** none`, changed to the tasks' numbers with `update_seo_report_entry` on this same entry when the person has answered;
+- the **baseline**: the site's totals over the window with the exact query (section 5), so the next audit measures against it. The revisit date is set only when tasks were taken.
+
+The other skills still write their own reports, as their own rules say; the audit's entry points at them. A page's own report (section 5) is not written at audit time: it comes when a task that changes that page is finished (section 7).
 
 ## 4. Find what to change
 
@@ -94,6 +132,7 @@ Pick the situations that fit the question; each ends in proposed tasks, never in
 | Traffic fell or rose | `query_search_performance` by date to find the day; our tasks and Google's updates around it (section 3); `find_search_opportunities` `movers`; then by page and by device; check that the pages that lost most still open, and inspect them | Undo or repair the change that matches the date; or nothing, when it is noise or demand |
 | New searches to be found for, or a topic with no impressions | The site's own searches first; then `get_keyword_ideas` for the topic in the market's language, each idea checked against Search Console (above). Keep the ideas the site can answer and whose first page is within reach | A page for a group of searches no page answers; a section or a heading on the page that already ranks |
 | A competitor is found where the site is not | `references/competitor-brief.md` | A page for a gap worth one; a stronger page where the site already ranks low |
+| What brings people to competitors, and why they grow | `references/competitor-brief.md`, "Why a competitor wins", for every competitor in the list | What is worth adopting, as a page or a section the site can honestly do better |
 | Two pages compete for one query | `find_search_opportunities` `cannibalization` | Merge the pages, or give each its own intent and link them |
 | A move to new addresses or a redesign | Before: a report with the baseline of the pages that move. After: the same pages, inspected and measured | Redirects for every old address, the sitemap, internal links |
 | Long questions: Google shows the page for a question it does not answer | `query_search_performance` by query and page over the longest window (480 days), filtered with `includingRegex` to searches of eight words or more — `^(?:\S+\s+){7,}\S+$`; `{5,}` (six) for a starting site, `{9,}` (ten) for an established one — or starting with a question word (the pattern under this table), sorted by impressions. A miss: many impressions — about 100 or more, 50 on a starting site — and a CTR under 1%. Positions 8–15 first. Say the list is partial: Google hides rare searches, and long ones are often rare | Per page, the questions it should answer: each as a heading, answered in its first two sentences, the facts stated plainly. Similar questions grouped into one heading |
@@ -174,6 +213,9 @@ This is `work-on-task`'s step for a task that changes the address, the title, th
 | "The task is about copy, not SEO" | Changing a public page's text is a search change. Look at its queries first. |
 | "They asked to delete it, so I delete it" | Say what the delete loses (a planned re-check, an open task) first, when it loses something. |
 | "No data on Core Web Vitals; I'll estimate" | Say the tools cannot show it and where to look. Never estimate. |
+| "They asked for a full audit; I'll run what seems relevant" | Every part of the audit's table, in its order; a part that could not run is one line with its reason. |
+| "I have the competitors' gaps; that is the competitor part" | A gap says what the site lacks. Say what brings people to each competitor and why it works, from its pages you opened. |
+| "They took no task, so there is nothing to record" | An audit is always kept in the `SEO audit` report. |
 | "The competitor is found for it and we are not: a new page" | Search Console first. A search the site already has impressions for has a page: strengthen it. |
 | "Search data says position 22, Search Console 14; I'll take the average" | Different measures. Say why they differ, decide and measure with Search Console. |
 | "2,400 searches a month goes into the baseline" | A provider's estimate. It goes into the entry's text as "about"; the baseline is Search Console's. |
