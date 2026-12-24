@@ -6,4 +6,4 @@
 
 **What moves between checks.** The same question asked twice gives different words, and often different sources. Read the pattern over the whole list and over two checks: on how many questions the site appears, and which competitors appear instead.
 
-**It is slow.** An answer can take a minute or more, so a long list may come back in part: ask again with the items the answer names.
+**It is read in the background.** An answer can take a minute or more, so the first call may say questions are still being read: ask again with the `ref` it gives, as the skill says.
