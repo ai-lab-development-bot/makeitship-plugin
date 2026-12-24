@@ -3,12 +3,12 @@ name: site-check
 description: >
   Crawl the live site and report what is broken for visitors and for search engines: pages and
   links that do not open, redirect chains, pages kept out of the index, repeated or missing
-  titles and descriptions, pages without a main heading, pages no link leads to. Use when the
-  person asks to check the site for broken links or pages, to run a site check, a crawl or a
-  technical SEO audit, asks whether anything broke after a release or a redesign, mentions 404s,
-  redirects, duplicate titles, missing descriptions or orphan pages, or asks for the result of a
-  check started earlier. Not for page speed (`page-speed-audit`) or for whether Google indexed a
-  page (`improve-seo`).
+  titles and descriptions, pages without a main heading, pages no link leads to, pages with
+  almost no text. Use when the person asks to check the site for broken links or pages, to run a
+  site check, a crawl or a technical SEO audit, asks whether anything broke after a release or a
+  redesign, mentions 404s, redirects, duplicate titles, missing descriptions, orphan or thin
+  pages, or asks for the result of a check started earlier. Not for page speed
+  (`page-speed-audit`) or for whether Google indexed a page (`improve-seo`).
 ---
 
 # Site check
@@ -42,11 +42,22 @@ Tell the person it takes a few minutes.
 - When you cannot wait in this conversation, say that the check is running and that its result stays stored: asked again later, read the latest check.
 - A finding is what the crawl saw at that moment. Before you put a page that "does not open" into a task, open it once yourself.
 
+### The pages with the least text
+
+The result ends with the pages that have the fewest words, each with its count. It is a count of the whole page, its menu and footer included, and not a finding: the platform calls no page thin. Whether a page is thin is yours to judge, in this order:
+
+1. **Nearly every page has almost no words**: the site builds its content with scripts, and the count says nothing. Say so, and offer the check that runs the scripts (section 1). No page goes into the task as thin.
+2. **Open each page you would call thin** and look at what a visitor gets. A page goes into the task only when it should answer a search and gives almost nothing: a category or filter page with one or two products, a product without a description, a page of a few lines made automatically.
+3. **A page that is short by nature is not thin**: contact, sign-in, cart, legal pages, a page that only lists links to others. Leave it out without a word.
+4. **Group the thin pages by what they share** (the same kind of automatic page, the same template), each group with its addresses and one line on what would make these pages worth finding: more content, or keeping them out of search.
+
+When the list holds no thin page, say nothing about it in the task.
+
 ## 3. One task with every finding
 
 1. **Read the board first**: open tasks that came from an earlier site check (`list_tasks`, then `get_task` for their lists).
 2. **Leave out what an open task already lists.** A finding that is in an open earlier site-check task is not listed again and that task is not edited: the new task names it in one line ("22 pages without a description are already in #48") and is related to it (`add_task_relation`, `related`).
-3. **Propose one task** holding every remaining finding, grouped by kind, each with its addresses, in this order: pages that do not open; links that lead nowhere (the page they are on and where they point); redirect chains (each chain, start to end); pages kept out of the index that should be in it; repeated titles and descriptions (the pages that share each); pages without a title, a description or a main heading; pages no link leads to. For each kind, what a visitor or a search engine gets after the fix. Create it through `create-task` on the person's yes.
+3. **Propose one task** holding every remaining finding, grouped by kind, each with its addresses, in this order: pages that do not open; links that lead nowhere (the page they are on and where they point); redirect chains (each chain, start to end); pages kept out of the index that should be in it; repeated titles and descriptions (the pages that share each); pages without a title, a description or a main heading; pages no link leads to; thin pages, in their groups (section 2). For each kind, what a visitor or a search engine gets after the fix. Create it through `create-task` on the person's yes.
 4. **Nothing new found**: say so, with what was checked and how many pages, and create no task. Nothing left after step 2: say that everything found is already in the earlier task, and create no task.
 
 - One task, also when the kinds differ in urgency: the order above is the order of work, and the person can split it.
