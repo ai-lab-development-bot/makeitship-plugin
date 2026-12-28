@@ -23,7 +23,7 @@ The person is most likely the product owner. Reading the links, judging which ma
 
 ## 1. The lists
 
-`get_search_data_settings` first. Mentions need the **brand phrases**; the competitor comparison needs the **competitors**. An empty list that the check needs: propose it — the brand as it is written on the site, with the spelling in the market's own script when it differs; the competitors you can see — and save it with `update_search_data_settings` only on the person's yes. Updating replaces a list whole.
+`get_search_data_settings` first. Mentions need the **brand phrases**; the competitor comparison needs the **competitors**. A list the check needs is kept as `search-visibility` says ("Keeping the lists"): an empty one you fill from a short study of the product and say what you saved; one that is not empty you never rewrite on your own, and a change to it is one short task.
 
 ## 2. The check
 

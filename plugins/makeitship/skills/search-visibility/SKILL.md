@@ -22,17 +22,29 @@ Tools, as the plugin exposes them: `mcp__plugin_makeitship_makeitship__get_searc
 
 ## Who you are working for
 
-The person is most likely the product owner. They want to know whether people who search, or ask an assistant, find them. Which checks to run, in what order, and how to read them is yours. Which searches and questions describe their business, and which changes are made to their site, is theirs.
+The person is most likely the product owner. They want to know whether people who search, or ask an assistant, find them. Which checks to run, in what order, and how to read them is yours, and so is working out which searches and questions describe their business when nobody has yet. Lists that already exist, and which changes are made to their site, are theirs.
 
 ## 1. The lists
 
 `get_search_data_settings` first. The check reads the workspace's own lists: the **market** (one country and one language), the **target searches** (asked in Google), the **AI questions** (asked to the AI engines), the **brand phrases**, the **competitors**, and the **AI sources**.
 
-A list the check needs that is empty: propose it, in one message, and save it with `update_search_data_settings` only on the person's yes or with their changes. Never save a list they have not seen, and never run a check against a list you invented.
+### Keeping the lists
 
-- **Target searches**: about ten to start with — what a customer types when they look for what the site offers, in the market's language. Take them from Search Console's own searches when it is connected (the `improve-seo` skill), from the site's pages, and from what the person says they sell. Leave the brand's own name out: being found for it says little.
+The lists are yours to fill and theirs to change. This is the one description of it; `links-and-mentions`, `local-presence` and `improve-seo` point here.
+
+**Study the product first**, every time a list is empty or looks out of date: the site's own pages (what it offers, to whom, in which words and which language), Search Console's searches when it is connected (the `improve-seo` skill), the workspace's links and the tasks on its board. A few minutes, not an audit.
+
+**An empty list: fill it from the study and save it** with `update_search_data_settings`, without asking. Then say what you saved and that they can change it: to the person, and in a line of the entry you write for this check (section 3), so a check nobody watched leaves it where people read.
+
+- **Market**: the country and the language the site sells in, read from the site.
+- **Target searches**: about ten to start with — what a customer types when they look for what the site offers, in the market's language. Leave the brand's own name out: being found for it says little.
 - **AI questions**: five to ten to start with (the list holds thirty) — full questions as a person would ask an assistant: where to buy, which is best, how to choose, one about the brand by name.
-- **Market, brand phrases, competitors**: ask for what only the person knows; propose the competitors you can see.
+- **Brand phrases**: the brand as the site writes it, with the spelling in the market's own script when it differs.
+- **Competitors**: the ones the study shows — the sites that stand where this one wants to stand for its own searches. The list holds five.
+
+**A list that is not empty is never rewritten on your own.** Other agents and people work with the same lists. When the study shows what to add, drop or improve, propose it as **one short task**: the list, the change, and the reason from the study, nothing else. Create it through `create-task`; the list changes when that task is done. The check itself runs against the lists as they are.
+
+**Every AI source is on** unless the person narrowed the list; narrow it only on their word.
 
 Updating replaces a list whole: send the complete list, and name only the lists that change.
 
@@ -45,7 +57,7 @@ One source per call. Run **every** source, each over its **whole** list, in this
 
 - **A sample is not a check.** Two questions out of ten cannot be compared with the last entry. When time or the allowance does not cover everything, run whole sources in the order above and say which were not run; never run a part of each.
 - **Claude uses the allowance faster than the other sources.** It is last in the order for that reason. Say so, without amounts, when the person asks what to trim.
-- **The AI sources are the person's choice.** Change the list only on their word; a source that is not in it is not checked and not reported.
+- **A source the person took out of the list** is not checked and not reported.
 - **`google`, `google_ai_mode`, `chatgpt` and `gemini` are read in the background.** The first call of such a source starts its whole list and answers within a minute; for what is not ready yet the answer says "still being read" and gives a `ref`. Start every such source of the list first, then run `perplexity` and `claude`, then come back: ask each source again with its own newest `ref` and no `items`, in turn, until none of its items is left or fifteen minutes have passed since that source's first call. Asking with a `ref` uses nothing more of the allowance. An item still being read after the fifteen minutes is reported as **not read**, with the offer to ask again later.
 - **A long list of `perplexity` or `claude` may be read in part.** When the answer names items that were not reached, ask again with exactly those items, and go on while each answer reads more of them. What is still not reached is reported as **not read** — never as "not found" or "not cited" — with the offer to ask again later.
 - **Tell the person before you start** that the full check takes several minutes.
@@ -70,6 +82,8 @@ The entry, in this shape every time, so entries compare:
 **Since the previous check:** <what the tool answers said changed, source by source; "first check" when there was none>
 
 **What stands out:** <two or three lines: where the site is strong, where a competitor stands instead, which searches or questions it is absent from>
+
+**Lists:** <only when you filled an empty list in this check: which list, and what you saved>
 
 **Tasks:** <#12, #13, or "none">
 ```
@@ -97,7 +111,8 @@ Checks run when the person asks. Nothing here is scheduled.
 |---|---|
 | "No tasks were taken, so no report entry" | This report gets an entry after every check. The trend is its point. |
 | "They have ten minutes; two questions per engine will do" | A sample cannot be compared. Run whole sources in the order of priority and name the ones left out. |
-| "The lists are empty; I'll save sensible ones and start" | Propose, and save on their yes. The lists describe their business. |
+| "The lists are empty; I'll ask what to put in them" | Study the product, save them, and say what you saved. |
+| "The target searches miss two obvious ones; I'll add them" | A list that is not empty is not rewritten on your own. One short task proposes the change. |
 | "Four questions were not reached, so the site is not cited there" | Not reached is not read. Ask again with those items; report as not read what stays unreached. |
 | "Two searches are still being read after one more ask; I'll report them as not read" | Being read is not "not reached". Keep asking with that source's newest `ref` for fifteen minutes: it uses nothing more of the allowance. |
 | "I'll wait for Google to finish before I start the AI sources" | Start every background source first; they are read at the same time, and the whole check is shorter. |

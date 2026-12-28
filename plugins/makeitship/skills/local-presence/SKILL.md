@@ -25,8 +25,8 @@ The person is most likely the owner of the business. Reading the profile and pre
 
 `get_search_data_settings` first.
 
-- **No Business profile saved**: find it with `check_local_presence` (`find_profile`, the business's name as the site writes it, and its city). Name your pick from the site's own address and ask the person to confirm — one question, also when only one profile matches: a wrong profile sends every later check to someone else's business. Save the confirmed one with `update_search_data_settings`, naming only that list.
-- **No target searches**: the place in local results cannot be read. Propose a short list — what a customer nearby types: the service and the city, the service "near me" — and save it on the person's yes.
+- **No Business profile saved**: find it with `check_local_presence` (`find_profile`, the business's name as the site writes it, and its city). Save a profile without asking only when its address or its phone is the one the site itself shows, and say which you saved. In every other case — several candidates, none that matches, a site that shows neither — name your pick and ask the person to confirm: a wrong profile sends every later check to someone else's business. Save with `update_search_data_settings`, naming only that list.
+- **No target searches**: the place in local results cannot be read. Fill the list as `search-visibility` says ("Keeping the lists"), with what a customer nearby types: the service and the city, the service "near me".
 - A business with no physical place or service area has no profile to check: say so.
 
 ## 2. The check
@@ -91,7 +91,7 @@ Give the person the report's address the answer carries.
 |---|---|
 | "They are busy and said to post the replies myself" | Public words under their name are theirs. Draft into the task; they post. |
 | "With their password I could do it in a minute" | Never ask for it, never use it. |
-| "The site's address matches one profile; I'll save it" | Name your pick and ask once. A wrong profile poisons every later check. |
+| "One profile has the right name; I'll save it" | Only when its address or phone is the one on the site. Otherwise name your pick and ask once: a wrong profile poisons every later check. |
 | "I gave the drafts in the chat" | They go into the task, on the person's yes, so they can be found and ticked off. |
 | "No tasks were taken, so no entry" | This report gets an entry after every check. |
 | "I'll quote the angry review in the report" | Counts and themes only: the report holds no reviewer's name or text. |
