@@ -10,7 +10,7 @@ Two questions about competitors from the workspace's list, each with its own ans
 1. `mcp__plugin_makeitship_makeitship__compare_with_competitor` for the competitor: the searches it is found for and the site is not, and its pages with the most estimated visits from search. Ask for its visits over the year or what its site runs on only when the question is about them: only the groups asked for are read.
 2. `…__query_backlinks` with the competitor as the target (`summary`): how strong its links are next to the site's own summary. Who links to it and not to the site is the `links-and-mentions` skill's check.
 
-A competitor that is not in the workspace's list is added first, on the person's word (`…__update_search_data_settings`; the list holds five).
+A competitor that is not in the workspace's list is added first (`…__update_search_data_settings`; the list holds five), as `search-visibility` says under "Keeping the lists": into an empty list on your own; a change to a list that is not empty is one short task.
 
 ## Check every gap against Search Console
 
