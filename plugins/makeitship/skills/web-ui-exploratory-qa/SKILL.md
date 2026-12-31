@@ -6,13 +6,13 @@ description: >
   browser: "check this page against the design", "QA the billing screen", "compare the
   sidebar with Figma", "run UI exploratory QA", "does this screen match the design", "test
   it on mobile", "is the layout broken at other widths". An exploratory pass, not
-  pixel-perfect: each screen examined the way an experienced tester would. The person
-  picks the mode (against the design or by experience) up front; the design is the
-  direction chosen on the design-round canvas, or Figma. It captures each target from the
-  design and the app through the Playwright CLI, compares, fixes the obvious on its own,
-  and escalates the rest as defect propositions, each with a proposed fix and its
-  consequence for users. It never switches mode on its own and reports in the language of
-  the conversation. Project-agnostic.
+  pixel-perfect: each screen examined the way an experienced tester would, every time;
+  when a design exists (the direction chosen on the task's design-round canvas, or
+  Figma) it is compared with as well, without asking which mode to run. It captures each
+  target from the design and the app through the Playwright CLI, compares, fixes the
+  obvious on its own, and escalates the rest as defect propositions, each with a
+  proposed fix and its consequence for users. It reports in the language of the
+  conversation. Project-agnostic.
 ---
 
 # Web UI Exploratory QA
@@ -42,11 +42,11 @@ a customer should be able to do on it; they do not know what MCP, emulation, a t
 a breakpoint is, and they should never have to. Every choice this skill contains is
 yours to make and theirs only to confirm, stated in the terms of their product:
 
-- **The decision** — one line, about the product: "I will compare the screens against
-  the direction you chose on the design canvas, so anything that differs from the design counts as a finding."
-- **What it means for them** — what they get and what they give up: "without the
-  design I can only judge by experience, so 'does not match the design' will not
-  appear in the report; everything else is checked the same way."
+- **The decision** — one line, about the product: "I will run the check on the staging
+  copy of the site, not on the live one."
+- **What it means for them** — what they get and what they give up: "I will click,
+  submit and create records there, and none of it reaches customers; on the live site I
+  could only look, not fix."
 - **What they need to do** — confirm, or say no.
 
 Never "which environment?", never "which tracker?", never "MCP or stub?" as a bare
@@ -54,9 +54,9 @@ question. Recommend one, say why in product terms, and let them confirm the
 consequence rather than pick the mechanism. The exceptions are facts only they hold —
 whether a design exists for these screens and where (the canvas, a Figma file), a login, what the
 product knowingly lacks — and those are asked once, in one message, in product words,
-with the reason the run needs them. The mode (Step 1) is the first of these: the agent
-cannot know whether a design exists, so it describes both modes and lets them choose.
-Every escalated defect follows the same rule: it is a decision ready to take, with the
+with the reason the run needs them. The mode (Step 1) is not one of these: when the
+task or the conversation shows the design, it is compared; when they show none, the run
+is by experience and the person is told so, not asked. Every escalated defect follows the same rule: it is a decision ready to take, with the
 proposed fix and what users would notice either way, never an open question.
 
 **Language — hard requirement.** `defects.md`, `targets.md` and every message in the
@@ -64,59 +64,58 @@ chat are written in the language the user is conversing in. Only identifiers sta
 they are: file names, target ids, field labels of the template, tool names. A report
 written in another language is rewritten before it is posted or saved.
 
-## Step 1 — The mode is the user's choice, made first from a plain description
+## Step 1 — The mode follows from whether a design exists; it is never asked
 
-Before any other action — before opening a page, before checking any tool — stop and
-describe the two modes in product terms, then wait for the choice. Whether a design
-exists for these screens is a fact only the user holds: the repository may carry no
-trace of a design that exists, or a stale trace of one that no longer applies, so
-the agent never infers the answer and never skips the question.
+The mode is not a question for the user. **The senior exploratory pass (Step 3) runs
+every time.** When a design exists for the screens under check, the comparison with it
+runs as well, in the same pass: that is **design mode**, the combined check. When no
+design exists, the exploratory pass runs alone: **exploratory mode**. A comparison with
+the design alone, without the experienced tester's eye, is never the mode: it misses
+everything the design does not draw, and an either-or choice only narrows what is
+caught.
 
 **Where the design is: the canvas first, Figma second.** A visible change is normally
 designed before it is built, in a round of `design-directions`: several directions on a
 design canvas, one of them chosen. So the expected design source is **that canvas, and
-the direction chosen on it**. Look for it before you write the message: the task being
+the direction chosen on it**. Before any other action, look for it: the task being
 checked (its description, its links and resources, its comments), the conversation, an
-earlier session's summary. A Figma file is the other source, used when the person says
-the design is there or no canvas exists. Do not ask for Figma access while a canvas from
-the round is at hand.
+earlier session's summary. A Figma file is the other source: one the request, the task
+or the person names for these screens, or the one they point to when no canvas exists.
+Do not ask for Figma access while a canvas from the round is at hand, and do not probe
+Figma to find out whether a design exists.
 
-> *"This check runs in one of two ways — which one fits this round?*
-> *— **Against the design**: I compare every screen with the direction you chose on the
-> design canvas (or with your Figma file), so anything that drifted from the design is
-> caught, not only what looks broken. I will need the link.*
-> *— **By experience**: there is no design to compare with, so I judge each screen
-> the way an experienced tester would — broken, confusing or unfinished is still
-> caught, but nothing will be reported as 'differs from the design'."*
+Then say in one short message which mode applies and why, and start — no waiting for a
+confirmation:
 
-Both options, each with what it gives and what it does not, and the user picks. When
-the request, the task or the repository shows a sign of a design (a canvas link from the
-design round, a Figma URL, a design skill, a tokens reference), say so in the same
-message as a hint — "I see the design canvas from the round on this task, with
-direction B chosen; comparing against it is the stronger check" — and still let them
-choose; a hint is not a default. When both a canvas and a Figma file turn up, ask once
-which one is the current design, recommending the newer one. The agent does not probe
-Figma to decide, and does not start on its own. **Nothing starts until the choice is
-explicit.** A mode named in the request itself ("compare with the canvas", "compare with Figma",
-"no design, just explore") counts as the choice; anything less does not.
+> *"The design canvas from this task's round is here, with direction B chosen: I compare
+> every screen with it and check each one the way an experienced tester would, so both
+> what drifted from the design and what is broken, confusing or unfinished are caught."*
 
-**The answer fixes the mode for the whole iteration.** There is no automatic switching
-in either direction. Below, *design mode* is the first option whatever its source; a
-step that names Figma or the canvas applies to that source only, and a design *frame* is
-a Figma frame or a canvas artboard alike.
+> *"This task has no design, so I check each screen the way an experienced tester
+> would; nothing will be reported as 'differs from the design'. If a design exists for
+> these screens, send me the link and I add the comparison."*
 
-- **Design mode chosen** → the design is *required*. Do the setup of its source below
-  (*The design canvas* or *Figma MCP setup*). If the design still does not answer after
-  it, **stop and ask** (see *When the design does not answer*). Never drop into
-  exploratory mode because the design was hard to reach.
-- **Exploratory mode chosen** → say plainly that nothing will be filed as "does not
-  match the design", and go to Step 2.
+- **A design was found** → design mode. Do the setup of its source below (*The design
+  canvas* or *Figma MCP setup*). If the design still does not answer after it, see *When
+  the design does not answer*: the comparison is never dropped silently.
+- **No design was found** → exploratory mode; go to Step 2. A sign of a design only in
+  the repository (an old Figma URL in a doc, a design skill, a tokens reference) is not a
+  design for these screens: name it in the same message as a hint ("the README links a
+  Figma file; if it is the current design for these screens, say so and I add the
+  comparison") and go on. The tokens reference is still read in Step 2 as a
+  design-system source.
+- **A mode named in the request itself** ("compare with the canvas", "no design, just
+  explore") is followed as said.
+- **Ask only when the facts genuinely do not settle it**: the task's round chose no
+  direction and nothing names one, or a canvas and a Figma file both claim to be the
+  current design of these screens. Then ask once which one, recommending the newer.
 
-The chosen mode, who chose it, and any change to it later are written in the scope
-block of `targets.md` and repeated in the Step 9 summary. A mode change mid-run is a
-user decision recorded with its reason ("Figma up to the Billing screen, exploratory
-from there — user decision, Figma file lost access"); the report always says which
-approach, and which design source, was applied to what.
+Below, a step that names Figma or the canvas applies to that source only, and a design
+*frame* is a Figma frame or a canvas artboard alike. The mode, why it applies (the design
+found, or that none was), and any change to it later — a design link the person sends
+mid-run, a design that stopped answering — are written in the scope block of
+`targets.md` and repeated in the Step 9 summary; the report always says which design
+source was compared with what.
 
 ### The design canvas (canvas source only)
 
@@ -196,19 +195,19 @@ Help with every step the user cannot do alone. Its tools appear as
 ### When the design does not answer
 
 If, after the setup above, the design still cannot be read (Figma MCP does not work, or
-the canvas will not read or render): **stop.** Tell the user, in plain words, what
-exactly failed and what was tried (for Figma: install, reload, restart, sign-in, file
-access; for the canvas: the read, the share, the local render), then recommend one way
-forward with its consequence:
+the canvas will not read or render), tell the user, in plain words, what exactly failed
+and what was tried (for Figma: install, reload, restart, sign-in, file access; for the
+canvas: the read, the share, the local render), and what they can do to open it:
 
-> *"I cannot reach your design right now. I recommend running this pass by
-> experience instead: everything broken, confusing or unfinished is still caught, but
-> nothing will be reported as 'differs from the design' — that comparison can be a
-> second pass once the design is reachable. Shall I go ahead that way, or would you
-> rather we fix the access first?"*
+> *"I cannot reach your design right now: the canvas is not shared with this account.
+> I go on checking each screen the way an experienced tester would; the comparison with
+> the design waits until you share the canvas, and the report will say it was not
+> done."*
 
-The run waits for the answer. The switch happens only on the user's confirmation,
-never on the agent's own, and it goes into `targets.md` with the reason.
+The exploratory pass does not depend on the design, so it goes on. The comparison is
+**owed, never dropped**: it is written in `targets.md` with the reason, named in the
+Step 9 summary as not done, and run on the targets already covered as soon as the design
+answers. Never report a run as compared with the design when it was not.
 
 ### The browser: Playwright CLI, and nothing else
 
@@ -359,7 +358,8 @@ the MCP docs page shows how to add the same server by hand with `claude mcp add`
 
 Settle these before opening the first page, and write them at the top of `targets.md`:
 
-- **Mode** — design or exploratory, and that the user chose it (Step 1). In design mode:
+- **Mode** — design (combined) or exploratory, and why (Step 1): the design found, or
+  that none was. In design mode:
   the source (the canvas link and the chosen direction, or the Figma file URL), the
   canonical theme, the ignored nodes or rounds.
 - **Themes** — which ones the app offers and how it switches (a control, the system
@@ -439,8 +439,8 @@ Notes record which lenses a target has been through.
 
 *Would a careful person accept this screen at this width?*
 
-In design mode this is the frame comparison; without a frame it is composition by good
-sense. Flag: anything cut off, overlapping, misaligned, unreadable, wrapping onto an
+In design mode this is the frame comparison, then the same look by good sense for what
+the frame does not settle; without a frame it is composition by good sense. Flag: anything cut off, overlapping, misaligned, unreadable, wrapping onto an
 icon, scrolling sideways, an image scaled wrong, a control below the fold on a phone,
 a token-level deviation the frame settles (colour, spacing, radius, weight).
 
@@ -784,7 +784,7 @@ conversation's language, with the same field labels translated.
 ```markdown
 # <scope> — <date>
 
-<Two or three lines: mode and who chose it, environment, what was covered, where the
+<Two or three lines: mode and why it applied, environment, what was covered, where the
 findings clustered.>
 
 ## Fixed
@@ -861,9 +861,10 @@ No frame — the file does not draw this state · [built](browser/billing@1440--
 No separate report file. When the iteration ends, post in the chat, in the
 conversation's language:
 
-1. two or three sentences — **the mode that was applied and that the user chose it**,
-   environment, what was covered, where the findings clustered. If the mode changed
-   during the run, say where and why;
+1. two or three sentences — **the mode that was applied and why** (the design compared
+   with, or that none was found), environment, what was covered, where the findings
+   clustered. If the mode changed during the run, or a comparison with the design is
+   still owed, say where and why;
 2. the **Fixed** table from `defects.md`, verbatim;
 3. the **Escalated** list as one line per entry — number, title, priority, decision —
    with the full entries left in the file;
@@ -944,15 +945,16 @@ source files a fix changed, nothing outside `ui-exploratory-qa/`.
 
 | If you catch yourself… | Do instead |
 |---|---|
-| Starting anything before the user has chosen the mode | Step 1: describe both modes in product terms, wait, record the answer |
+| Asking the user which mode to run, or waiting for a confirmation of it | Step 1: look for the design, say in one line which mode applies and why, start |
+| Running the design comparison alone, without the four lenses | Design mode is the combined check: the comparison and the full exploratory pass |
 | Running a target through one lens and moving on | Four lenses, one at a time, then the step-back pass; the ledger Notes say which ran |
 | Opening a target without knowing what it is for | Step 2.5: read the docs or the code first; the *Expected* line has to come from somewhere |
-| Probing Figma to decide the mode yourself, inferring "no design" from a repo with no Figma trace, or putting "Figma or exploratory?" as a bare two-word choice | Describe both modes and what each gives; a sign of a design in the repo is a hint in that message, never a default |
+| Probing Figma to find out whether a design exists, or treating an old Figma URL in the repo as the design | Look in the task and the conversation; a sign only in the repo is a hint in the opening line, the run goes on by experience |
 | Asking for Figma access while the task carries a canvas from the design round | The canvas and its chosen direction are the expected design; Figma only when the person says the design is there |
 | Comparing against a direction that was not chosen, or an earlier round | Only the chosen direction is the design; the rest of the canvas is studies |
 | Filing the canvas's example text, numbers or images as a mismatch | Demonstration data; the artboard settles layout, elements, states and token values |
 | Opening the published canvas in the browser, or a phone artboard in the `mobile` session | Read it with the `Artifact` tool, render it locally, capture it in the `design` session |
-| The design did not answer, and you moved on in exploratory mode | Stop. Report what failed and what was tried; recommend the way forward with its consequence. The switch is confirmed by the user, never assumed |
+| The design did not answer, and the comparison quietly disappeared from the run | Say what failed and what was tried; the exploratory pass goes on, the comparison is owed in `targets.md` and the summary, and run once the design answers |
 | Debugging "the Figma tools are missing right after install" as a broken plugin | It is the session: `/reload-plugins`, then `/exit` + `claude --continue`; check again |
 | A summary or report that does not say which mode was applied | Add it; the reader must know what the findings are based on |
 | Writing `defects.md` or a chat message in a language other than the conversation's | Rewrite before saving or posting |

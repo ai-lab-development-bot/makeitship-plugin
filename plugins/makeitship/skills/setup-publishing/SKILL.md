@@ -92,7 +92,7 @@ Then `check_publish_readiness` once: the test deploy of staging starts. Follow i
 
 ## 9. A hard case goes to an expert
 
-When a step fails twice, a host or a GitHub plan blocks it, the project is outside what the deploy files support, or the person asks: recommend handing the setup to a MakeItShip expert. On their yes, `update_task` with `assignee: "expert"`, and `add_task_comment` "Where setup stopped": what is done, what is left (the last local check in plain words), what the person already did. Tell them the MakeItShip team will contact them about it. Never name a GitHub account or ask them to invite anyone: the team arranges access with them. Once assigned to an expert, the task is the team's (`work-on-task`).
+When a step fails twice, a host or a GitHub plan blocks it, the project is outside what the deploy files support, or the person asks, offer to prepare an Expert handover. If they ask to proceed, use `expert-delegate` on that same task. Carry what is done, what remains, the last local check in plain words and what the person already did into the draft. If the person asks to share that context on the task, post it as a comment titled “Where setup stopped”. The team arranges any needed GitHub access with the person.
 
 ## Red flags
 
